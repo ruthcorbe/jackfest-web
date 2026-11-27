@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Fest 2026 · Tucumán</title>
+<meta name="description" content="La reunión anual de los Jack Russell de Tucumán. Domingo 6 de diciembre, 10:00, Parque 9 de Julio.">
+<meta property="og:title" content="Jack Fest 2026 · Tucumán">
+<meta property="og:description" content="Domingo 6 de diciembre, 10:00 h, detrás de la Casa del Obispo Colombres, Parque 9 de Julio. ¡Anotá a tu Jack!">
+<meta property="og:image" content="https://www.jackfest-tuc.com.ar/compartir.jpg">
+<meta property="og:url" content="https://www.jackfest-tuc.com.ar/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFF7EC">
+<link rel="icon" href="/icono.png">
+<link rel="apple-touch-icon" href="/icono.png">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crema: #FFF7EC;
+    --papel: #FFFFFF;
+    --tinta: #2B1A10;
+    --tinta2: #4A3020;
+    --suave: #6B4B33;
+    --naranja: #F47A12;
+    --naranja-osc: #B8460B;
+    --kraft: #D9B48A;
+    --kraft-claro: #F1E2CC;
+    --verde: #2F7D4F;
+    --verde-claro: #DDEFE3;
+    --rojo: #9B2C1C;
+    --titulo: 'Bricolage Grotesque', system-ui, sans-serif;
+    --texto: 'Nunito Sans', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { background: var(--crema); color: var(--tinta); font-family: var(--texto); font-size: 16px; line-height: 1.45; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--titulo); font-weight: 800; margin: 0; line-height: 1.1; }
+  a { color: var(--naranja-osc); }
+  img { max-width: 100%; }
+  button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 22px; border-radius: 999px; border: 2px solid transparent; font-weight: 800; font-size: 17px; text-decoration: none; cursor: pointer; transition: transform .15s ease, opacity .2s; }
+  .btn:active { transform: scale(.97); }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn-principal { background: var(--naranja); color: var(--tinta); }
+  .btn-oscuro { background: var(--tinta); color: var(--crema); }
+  .btn-claro { background: var(--papel); color: var(--tinta); border-color: var(--kraft); }
+  .btn-linea { background: transparent; color: inherit; border-color: currentColor; }
+  .btn-ancho { width: 100%; }
+  .btn svg { flex-shrink: 0; }
+
+  .campo { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 15px; }
+  .campo input { height: 52px; border-radius: 14px; border: 2px solid var(--kraft); padding: 0 14px; font-size: 17px; background: #FFFDF8; outline: none; width: 100%; }
+  .campo input:focus { border-color: var(--naranja); }
+
+  .bolilla { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFB46E, var(--naranja) 60%, #D9590B); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .bolilla > span { border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--titulo); font-weight: 800; color: var(--tinta); }
+
+  .aviso { display: flex; gap: 10px; align-items: flex-start; border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.4; }
+  .aviso-info { background: #FFF1DF; }
+  .aviso-error { background: #FBE3DE; color: #6E1E12; }
+  .aviso-ok { background: var(--verde-claro); color: #1F5133; }
+
+  .cargando { display: inline-block; width: 22px; height: 22px; border: 3px solid rgba(43,26,16,.2); border-top-color: var(--tinta); border-radius: 50%; animation: girar .8s linear infinite; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+
+  /* Ingreso con PIN (pantallas de organización) */
+  .pin-fondo { position: fixed; inset: 0; background: var(--crema); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+  .pin-caja { background: var(--papel); border-radius: 28px; padding: 32px; width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 10px 40px rgba(43,26,16,.12); text-align: center; }
+  .pin-caja input { height: 64px; border-radius: 16px; border: 3px solid var(--kraft); text-align: center; font-family: var(--titulo); font-weight: 800; font-size: 32px; letter-spacing: 8px; outline: none; }
+  .pin-caja input:focus { border-color: var(--naranja); }
+
+  .fade-in { animation: aparecer .5s ease both; }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+  body { overflow-x: hidden; }
+  .pagina { max-width: 560px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+  .pagina-ancha { max-width: 980px; }
+  .barra { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; gap: 8px; }
+  .marca { display: flex; align-items: center; gap: 10px; background: none; border: none; padding: 0; cursor: pointer; }
+  .marca img { width: 50px; height: 50px; object-fit: contain; }
+  .marca span { font-family: var(--titulo); font-weight: 800; font-size: 18px; letter-spacing: .5px; }
+  .chips { display: flex; gap: 6px; }
+  .chip-btn { font-weight: 700; font-size: 14px; padding: 10px 12px; min-height: 44px; border-radius: 999px; background: var(--kraft-claro); color: var(--tinta); border: none; cursor: pointer; }
+
+  .hero { position: relative; }
+  .hero img.portada { width: 100%; height: 300px; object-fit: cover; object-position: 50% 60%; display: block; border-radius: 0 0 28px 28px; background: var(--kraft-claro); }
+  .hueso { position: absolute; left: 50%; bottom: -54px; transform: translateX(-50%) rotate(-3deg); width: 300px; height: 112px; }
+  .hueso svg { position: absolute; inset: 0; }
+  .hueso h1 { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 34px; color: #8A5A34; letter-spacing: 1px; text-align: center; padding: 0 40px; }
+
+  .bloque { padding: 28px 22px 4px; display: flex; flex-direction: column; gap: 14px; }
+  .intro { padding-top: 78px; text-align: center; align-items: center; }
+  .frase { font-family: var(--titulo); font-weight: 700; font-size: 26px; line-height: 1.15; margin: 0; }
+  .datos { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .dato { display: flex; align-items: center; gap: 12px; background: var(--papel); border-radius: 16px; padding: 12px 14px; text-align: left; }
+  h2 { font-size: 24px; }
+  .enlace-flecha { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 16px; color: var(--naranja-osc); background: none; border: none; padding: 10px 0; cursor: pointer; text-decoration: none; }
+
+  .galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .galeria button { padding: 0; border: none; background: var(--kraft-claro); border-radius: 16px; overflow: hidden; cursor: zoom-in; height: 170px; }
+  .galeria button:first-child { grid-column: span 2; height: 200px; }
+  .galeria img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Perros anotados */
+  .perros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
+  .perro { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .perro img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 4px 12px rgba(43,26,16,.12); background: var(--kraft-claro); }
+  .perro span { font-weight: 800; font-size: 14px; line-height: 1.2; overflow-wrap: anywhere; }
+  .contador-perros { align-self: flex-start; background: var(--papel); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 14px; }
+
+  .logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .logos div { background: var(--papel); border-radius: 16px; height: 92px; display: flex; align-items: center; justify-content: center; padding: 8px; font-family: var(--titulo); font-weight: 800; font-size: 14px; text-align: center; }
+  .logos img { max-width: 100%; max-height: 76px; object-fit: contain; }
+
+  .insc { margin: 28px 12px 0; padding: 26px 20px; background: var(--tinta); color: var(--crema); border-radius: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .insc h2 { font-size: 28px; }
+  .insc p { margin: 0; color: var(--kraft-claro); }
+  .insc .enlace-flecha { color: #F9A35B; }
+  .cuenta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .cuenta div { background: #3D2819; border-radius: 16px; padding: 12px 0; text-align: center; }
+  .cuenta b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 36px; color: #F9A35B; line-height: 1.1; }
+  .cuenta span { font-size: 13px; color: var(--kraft-claro); }
+  .mis { background: #3D2819; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+  .mis-item { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+
+  footer { margin-top: auto; padding: 30px 22px 34px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  footer img { width: 86px; height: 86px; object-fit: contain; }
+  .enlaces-legales { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 6px; }
+  .enlace-btn { background: none; border: none; color: var(--naranja-osc); text-decoration: underline; font-size: 14px; padding: 10px 6px; cursor: pointer; }
+
+  /* Formulario */
+  .form-caja { display: flex; flex-direction: column; gap: 16px; background: var(--papel); border-radius: 24px; padding: 20px 18px; }
+  .sub { font-family: var(--titulo); font-weight: 700; font-size: 18px; }
+  .sep { height: 1px; background: var(--kraft-claro); }
+  .ayuda { font-weight: 400; font-size: 13px; color: var(--suave); }
+  .foto-fila { display: flex; gap: 12px; align-items: center; }
+  .foto-prev { width: 108px; height: 108px; border-radius: 18px; object-fit: cover; border: 3px solid var(--naranja); flex-shrink: 0; background: var(--kraft-claro); }
+  .foto-vacia { width: 108px; height: 108px; border-radius: 18px; border: 3px dashed var(--kraft); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .foto-btns { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .foto-btns .btn { min-height: 48px; font-size: 15px; padding: 0 12px; }
+  .check { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.4; cursor: pointer; }
+  .check input { width: 24px; height: 24px; accent-color: var(--naranja-osc); flex-shrink: 0; margin: 0; }
+  .check .enlace-btn { padding: 0; font-size: 15px; }
+  .estado-pill { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: var(--verde-claro); color: #1F5133; font-weight: 800; font-size: 13px; padding: 6px 12px; border-radius: 999px; }
+  .estado-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--verde); }
+
+  .opciones { display: flex; flex-direction: column; gap: 8px; }
+  .opcion { display: flex; gap: 12px; align-items: center; background: #fff; border: 2px solid var(--kraft-claro); border-radius: 16px; padding: 12px 14px; font-weight: 700; cursor: pointer; }
+  .opcion input { width: 24px; height: 24px; accent-color: var(--naranja-osc); margin: 0; flex-shrink: 0; }
+  .aportes { display: flex; flex-direction: column; gap: 6px; }
+  .aporte { background: #FFF6EA; border-radius: 14px; padding: 8px 12px; font-size: 14px; line-height: 1.35; }
+  .aporte b { display: block; font-size: 13px; }
+  .anticipo { background: #3D2819; border-radius: 16px; padding: 14px 16px; color: var(--crema); font-size: 15px; line-height: 1.45; }
+  .fd-grilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .fd-grilla button { padding: 0; border: none; background: var(--kraft-claro); border-radius: 12px; overflow: hidden; cursor: zoom-in; aspect-ratio: 1 / 1; }
+  .fd-grilla img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .subida { background: var(--papel); border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .visor .pie { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; color: #fff; font-weight: 700; font-size: 15px; padding: 0 60px; }
+  .titulo-serif { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 26px; line-height: 1.2; text-align: center; letter-spacing: 0; }
+  .titulo-serif em { font-style: italic; color: var(--naranja-osc); }
+  .btn-sutil { align-self: center; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 2px solid var(--kraft); background: transparent; color: var(--tinta); font-weight: 800; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .redes-club { display: flex; gap: 8px; justify-content: center; }
+  .contactos-wa { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .contactos-wa a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--papel); color: var(--tinta); font-weight: 800; font-size: 14px; text-decoration: none; }
+  .redes-club a { width: 44px; height: 44px; border-radius: 50%; background: var(--papel); display: flex; align-items: center; justify-content: center; }
+  .previa { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .previa .t { font-family: var(--titulo); font-weight: 800; font-size: 18px; }
+  .previa .cajas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+  .previa .cajas div { background: var(--tinta); border-radius: 16px; padding: 10px 0; text-align: center; color: var(--crema); }
+  .previa .cajas b { display: block; font-family: var(--titulo); font-weight: 800; font-size: 32px; color: #F9A35B; line-height: 1.1; }
+  .previa .cajas span { font-size: 13px; color: var(--kraft-claro); }
+  /* Confirmación con QR */
+  .elegir { display: flex; flex-direction: column; gap: 8px; }
+  .elegir label, .elegir .ya { display: flex; align-items: center; gap: 12px; background: var(--papel); border-radius: 18px; padding: 12px 14px; font-weight: 800; font-size: 17px; }
+  .elegir input { width: 26px; height: 26px; accent-color: var(--naranja-osc); }
+  .elegir .ya { opacity: .8; font-weight: 700; }
+
+  /* Tarjeta */
+  .v-tarjeta { background: var(--tinta); color: var(--crema); min-height: 100vh; }
+  .tarjeta-img { width: 100%; border-radius: 24px; display: block; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+
+  /* Lista */
+  .buscador { display: flex; align-items: center; gap: 10px; height: 52px; border-radius: 16px; background: var(--papel); border: 2px solid var(--kraft); padding: 0 14px; }
+  .buscador input { border: none; outline: none; flex: 1; font-size: 16px; background: transparent; min-width: 0; }
+  #lista.tarjetitas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .mini { position: relative; background: #fff; border-radius: 16px; padding: 6px 6px 8px; box-shadow: 0 3px 10px rgba(43,26,16,.10); display: flex; flex-direction: column; gap: 6px; }
+  .mini .ph { position: relative; aspect-ratio: 1 / 1; border-radius: 11px; overflow: hidden; background: var(--kraft-claro); display: flex; align-items: center; justify-content: center; font-size: 34px; }
+  .mini .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mini .num { position: absolute; top: -6px; right: -6px; min-width: 42px; height: 42px; padding: 0 6px; border-radius: 999px; background: #D7261E; color: #fff; border: 3px solid #fff; display: flex; align-items: center; justify-content: center; font-family: var(--titulo); font-weight: 800; font-size: 20px; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+  .mini .nom { font-size: 12.5px; font-weight: 800; text-align: center; line-height: 1.2; overflow-wrap: anywhere; }
+  .mini.mio { outline: 3px solid #F47A12; background: #FFF1E3; }
+
+  /* Sponsors y premios */
+  .sp-grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .sp-card { background: var(--papel); border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .sp-logo { height: 110px; display: flex; align-items: center; justify-content: center; font-family: var(--titulo); font-weight: 800; font-size: 20px; text-align: center; color: var(--tinta); text-decoration: none; }
+  .sp-logo img { max-width: 80%; max-height: 110px; object-fit: contain; }
+  .sp-card h3 { font-size: 19px; }
+  .sp-card p { margin: 0; font-size: 14px; color: var(--tinta2); }
+  .sp-premios { display: flex; flex-wrap: wrap; gap: 6px; }
+  .sp-premios span { background: #FFF1DF; border-radius: 999px; padding: 5px 10px; font-size: 13px; font-weight: 700; }
+  .redes { display: flex; gap: 2px; }
+  .redes a { display: flex; width: 44px; height: 44px; align-items: center; justify-content: center; }
+  .pr-grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+  .pr-card { background: var(--papel); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; }
+  .pr-foto { position: relative; height: 210px; background: var(--kraft-claro); }
+  .pr-foto img { width: 100%; height: 100%; object-fit: contain; background: #fff; }
+  .pr-cant { position: absolute; top: 10px; right: 10px; background: var(--tinta); color: var(--crema); font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 999px; }
+  .pr-mini { display: flex; gap: 6px; padding: 8px 12px 0; }
+  .pr-mini button { width: 40px; height: 40px; padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; background: none; cursor: pointer; }
+  .pr-mini button.on { border-color: var(--naranja); }
+  .pr-mini img { width: 100%; height: 100%; object-fit: cover; }
+  .pr-txt { padding: 12px 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+  .pr-txt h3 { font-size: 18px; }
+  .pr-txt p { margin: 0; font-size: 14px; color: var(--tinta2); }
+  .pr-sp { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--suave); font-weight: 700; margin-top: 4px; }
+  .pr-sp img { height: 28px; max-width: 70px; object-fit: contain; }
+
+  /* Hoja deslizable y visor */
+  .velo { position: fixed; inset: 0; background: rgba(43,26,16,.55); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+  .hoja { background: var(--crema); width: 100%; max-width: 560px; max-height: 85vh; border-radius: 24px 24px 0 0; display: flex; flex-direction: column; animation: subir .25s ease; }
+  @keyframes subir { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .hoja-cab { display: flex; justify-content: space-between; align-items: center; padding: 12px 10px 4px 20px; }
+  .hoja-cuerpo { overflow-y: auto; padding: 4px 20px 28px; font-size: 15px; }
+  .hoja-cuerpo p { margin: 0 0 12px; }
+  .cerrar { width: 48px; height: 48px; border: none; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .visor { position: fixed; inset: 0; background: rgba(20,12,7,.94); z-index: 60; display: flex; align-items: center; justify-content: center; }
+  .visor img { max-width: 94vw; max-height: 84vh; border-radius: 12px; }
+  .visor .cerrar { position: absolute; top: 10px; right: 10px; }
+  .visor .flecha { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: none; background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+  .cargador { position: fixed; inset: 0; background: var(--crema); display: flex; flex-direction: column; gap: 14px; align-items: center; justify-content: center; z-index: 90; }
+  /* Cómo será la mañana */
+  .pasos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .paso { background: var(--papel); border-radius: 14px; padding: 8px 2px; text-align: center; border: 2px solid transparent; min-height: 78px; cursor: pointer; color: var(--tinta); }
+  .paso b { display: grid; place-items: center; width: 30px; height: 30px; margin: 0 auto 4px; border-radius: 50%; background: var(--naranja); color: #fff; font: 800 16px var(--titulo); }
+  .paso small { display: block; font-weight: 800; font-size: 12px; line-height: 1.15; }
+  .paso.on { border-color: var(--naranja); background: #FFF1E3; }
+  .vista-paso { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: center; background: var(--papel); border-radius: 18px; padding: 10px; }
+  .vista-paso.sin-foto { grid-template-columns: 1fr; }
+  .vista-paso img { width: 112px; height: 112px; object-fit: cover; border-radius: 12px; background: var(--kraft-claro); }
+  .vista-paso .h { color: var(--naranja-osc); font-weight: 800; font-size: 14px; }
+  .vista-paso h3 { font-family: var(--titulo); font-size: 19px; margin: 0; }
+  .vista-paso p { margin: 3px 0 0; font-size: 14px; }
+  .croquis { position: relative; display: block; width: 100%; padding: 0; border: none; border-radius: 18px; overflow: hidden; cursor: zoom-in; background: var(--kraft-claro); }
+  .croquis img { width: 100%; aspect-ratio: 1200 / 1067; object-fit: cover; display: block; }
+  .croquis span { position: absolute; right: 10px; bottom: 10px; background: #fff; color: var(--tinta); border-radius: 12px; padding: 6px 11px; font-weight: 800; font-size: 13px; }
+  .leyenda { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 13px; font-weight: 700; }
+  .leyenda i { font-style: normal; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--naranja); color: #fff; font-size: 11px; margin-right: 4px; }
+  .cred { font-size: 11px; color: var(--suave); margin: -6px 0 0; }
+  /* Ediciones anteriores */
+  .anios { display: flex; gap: 6px; }
+  .anios button { flex: 1; min-height: 44px; border-radius: 14px; border: none; background: var(--papel); color: var(--tinta); font: 800 17px var(--titulo); cursor: pointer; }
+  .anios button.on { background: var(--naranja); color: #fff; }
+  .ed-foto { display: block; width: 100%; padding: 0; border: none; border-radius: 18px; overflow: hidden; cursor: zoom-in; background: var(--kraft-claro); }
+  .ed-foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .ed-minis { display: flex; gap: 6px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+  .ed-minis button { flex: none; width: 68px; height: 68px; border-radius: 12px; overflow: hidden; border: 3px solid transparent; padding: 0; scroll-snap-align: start; cursor: pointer; background: var(--kraft-claro); }
+  .ed-minis button.on { border-color: var(--naranja); }
+  .ed-minis img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ed-fecha { font-weight: 800; font-size: 13px; color: var(--naranja-osc); }
+  .ed-titulo { font-family: var(--titulo); font-size: 22px; margin: 0; }
+  .prox { background: var(--tinta); color: var(--crema); border-radius: 18px; padding: 16px; font: 800 18px/1.3 var(--titulo); text-align: center; }
+  /* Sumate como sponsor */
+  .flip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .fc { perspective: 800px; }
+  .fc > button { position: relative; width: 100%; min-height: 150px; transform-style: preserve-3d; transition: transform .5s; text-align: left; padding: 0; border: none; background: none; cursor: pointer; color: var(--tinta); }
+  .fc.on > button { transform: rotateY(180deg); }
+  @media (prefers-reduced-motion: reduce) { .fc > button { transition: none; } }
+  .cara { position: absolute; inset: 0; border-radius: 16px; padding: 12px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+  .frente { background: var(--papel); }
+  .frente h3 { font-family: var(--titulo); font-size: 18px; margin: 0; }
+  .frente small { color: var(--naranja-osc); font-weight: 800; }
+  .dorso { background: var(--naranja); color: #fff; transform: rotateY(180deg); font-weight: 700; font-size: 14px; line-height: 1.35; }
+  .recibe { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .recibe li { display: grid; grid-template-columns: 24px 1fr; gap: 8px; font-weight: 600; font-size: 15px; }
+  .recibe li::before { content: "✓"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--naranja); color: #fff; font-weight: 800; font-size: 13px; }
+  .tarjeta-suave { background: var(--papel); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .wa-grande { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .wa-grande a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; background: #1F8A4C; color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; }
+</style>
+</head>
+<body>
+<script>
+  // Vista y clave salen de la dirección: /sumate, /lista, ?p=sponsors, ?k=CLAVE (QR del parque)
+  (function () {
+    var q = new URLSearchParams(location.search);
+    var v = (q.get('p') || location.pathname.replace(/^\/|\/$/g, '') || '').toLowerCase();
+    var ok = ['lista', 'pre', 'sponsors', 'premios', 'fotos', 'sumate'];
+    document.body.dataset.vista = ok.indexOf(v) !== -1 ? v : 'inicio';
+    document.body.dataset.clave = (q.get('k') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 20);
+  })();
+</script>
+
+<div class="cargador" id="cargador"><span class="cargando"></span><span>Cargando Jack Fest…</span></div>
+
+<!-- ============ INICIO ============ -->
+<div class="pagina" id="vInicio" hidden>
+  <header class="barra">
+    <button class="marca" type="button" data-ir="inicio"><img class="logo" alt="" src=""><span class="nombre-evento"></span></button>
+    <div class="chips"><button class="chip-btn" type="button" data-ir="sponsors">Sponsors</button><button class="chip-btn" type="button" data-ir="lista">Sorteo</button></div>
+  </header>
+
+  <section class="hero">
+    <img class="portada" id="portada" alt="Foto de una edición anterior de Jack Fest" src="">
+    <div class="hueso">
+      <svg viewBox="0 0 320 120" width="300" height="112" aria-hidden="true">
+        <g fill="#2B1A10" stroke="#2B1A10" stroke-width="10"><circle cx="42" cy="38" r="30"/><circle cx="42" cy="82" r="30"/><circle cx="278" cy="38" r="30"/><circle cx="278" cy="82" r="30"/><rect x="42" y="26" width="236" height="68"/></g>
+        <g fill="#FFFDF8"><circle cx="42" cy="38" r="30"/><circle cx="42" cy="82" r="30"/><circle cx="278" cy="38" r="30"/><circle cx="278" cy="82" r="30"/><rect x="42" y="26" width="236" height="68"/></g>
+      </svg>
+      <h1 id="huesoTexto">JACKFEST!</h1>
+    </div>
+  </section>
+
+  <section class="bloque intro">
+    <p class="frase" id="frase"></p>
+    <div class="previa" id="previa" hidden>
+      <span class="t">Faltan</span>
+      <div class="cajas"><div><b id="pD">–</b><span>días</span></div><div><b id="pH">–</b><span>horas</span></div><div><b id="pM">–</b><span>minutos</span></div></div>
+      <span class="t">¡para nuestra reunión!</span>
+    </div>
+    <div class="datos">
+      <div class="dato"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8460B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="fechaHora"></span></div>
+      <div class="dato"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8460B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="lugar"></span></div>
+    </div>
+    <button class="btn btn-principal btn-ancho" type="button" id="ctaPrincipal">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="#2B1A10" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2"/><circle cx="10" cy="6.5" r="2"/><circle cx="14" cy="6.5" r="2"/><circle cx="18" cy="10" r="2"/></svg>
+      <span id="ctaTexto">¡Sumá a tu peludo a la Jack Fest!</span>
+    </button>
+  </section>
+
+  <section class="bloque" id="bloqueSobre">
+    <h2>¿Qué es Jack Fest?</h2>
+    <p id="descripcion" style="margin:0"></p>
+  </section>
+
+  <section class="bloque" id="bloqueManana" hidden>
+    <h2>Cómo será la mañana</h2>
+    <p style="margin:0;color:var(--suave);font-size:14px">Tocá cada momento. Horarios aproximados.</p>
+    <div class="pasos" id="pasos"></div>
+    <div class="vista-paso" id="vistaPaso" aria-live="polite"></div>
+    <div id="croquisCaja" hidden>
+      <button class="croquis" type="button" id="croquisBtn" aria-label="Ampliar el croquis del lugar"><img id="croquisImg" alt="Croquis del lugar de la Jack Fest, detrás de la Casa del Obispo Colombres, con los momentos marcados" src=""><span>Ampliar croquis</span></button>
+      <div class="leyenda" id="leyenda" style="margin-top:10px"></div>
+      <p class="cred" style="margin-top:4px">Imágenes ©2026 Airbus, Maxar Technologies · Google Maps</p>
+    </div>
+  </section>
+
+  <section class="bloque" id="bloquePerros">
+    <h2>Ya se anotaron para venir</h2>
+    <span class="contador-perros" id="contadorPerros"></span>
+    <div class="perros" id="perros"></div>
+    <button class="btn btn-claro" type="button" id="verMasPerros" hidden style="align-self:center">Ver todos</button>
+    <button class="btn btn-principal btn-ancho" type="button" id="ctaPerros" data-ir="pre">¡Sumá a tu peludo a la Jack Fest!</button>
+  </section>
+
+  <section class="bloque" id="bloqueSponsors">
+    <h2 class="titulo-serif">En esta edición, <em>ellos nos acompañan</em></h2>
+    <div class="logos" id="logos"></div>
+    <button class="btn-sutil" type="button" data-ir="sponsors">Conocelos y mirá los premios →</button>
+  </section>
+
+  <section class="bloque" id="bloqueFotosDia" hidden>
+    <h2>Fotos de hoy 📸</h2>
+    <p style="margin:0" id="fdBajada"></p>
+    <div class="fd-grilla" id="fdInicio"></div>
+    <button class="btn btn-principal btn-ancho" type="button" data-ir="fotos" id="fdBoton">Ver y subir fotos</button>
+  </section>
+
+  <section class="bloque" id="bloqueGaleria">
+    <h2>Nuestros mejores momentos</h2>
+    <div class="anios" id="anios" role="tablist" aria-label="Ediciones anteriores" hidden></div>
+    <div id="edicion"></div>
+    <div class="galeria" id="galeria" hidden></div>
+    <button class="btn btn-claro" type="button" id="verTodas" hidden style="align-self:center">Ver todas las fotos</button>
+    <div class="prox">¡Próximamente aquí, la galería comunitaria de nuestra reunión de 2026!</div>
+  </section>
+
+  <section class="insc" id="inscripcion"></section>
+
+  <footer>
+    <img class="logo" alt="" src="">
+    <strong id="organizador"></strong>
+    <div class="redes-club" id="redesClub"></div>
+    <div class="contactos-wa" id="contactosWa"></div>
+    <div class="enlaces-legales">
+      <button class="enlace-btn" type="button" data-legal="bases">Bases y condiciones</button>
+      <button class="enlace-btn" type="button" data-legal="privacidad">Privacidad</button>
+      <button class="enlace-btn" type="button" data-legal="imagenes">Uso de imágenes</button>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ FORMULARIO (preinscripción o inscripción en el evento) ============ -->
+<div class="pagina" id="vForm" hidden>
+  <header class="barra">
+    <button class="marca" type="button" data-ir="inicio"><img class="logo" alt="" src=""><span class="nombre-evento"></span></button>
+    <div class="chips"><button class="chip-btn" type="button" data-ir="inicio">Inicio</button></div>
+  </header>
+  <div class="bloque" style="padding-top:8px; gap:16px">
+    <span class="estado-pill" id="fPill"></span>
+    <h1 style="font-size:30px" id="fTitulo"></h1>
+    <p style="margin:0" id="fBajada"></p>
+    <div id="fCerrado"></div>
+    <div id="misForm"></div>
+
+    <form class="form-caja" id="formulario" novalidate>
+      <div class="sub">Tus datos</div>
+      <label class="campo">Nombre y apellido<input id="fNombre" type="text" autocomplete="name" maxlength="80" required></label>
+      <label class="campo">Celular
+        <input id="fCel" type="tel" autocomplete="tel" inputmode="numeric" maxlength="20" placeholder="3811234567" required>
+        <span class="ayuda">Código de área sin 0 y número sin 15: 10 números. Ej.: 381 1234567</span></label>
+      <div class="sep"></div>
+      <div class="sub">Tu compañero</div>
+      <label class="campo">¿Cómo se llama?<input id="fPerro" type="text" maxlength="40" autocomplete="off" required></label>
+      <div class="campo" style="gap:8px">
+        <span>¿Tu compañero es Jack Russell?</span>
+        <div class="opciones">
+          <label class="opcion"><input type="radio" name="fJack" value="si">Sí, es Jack Russell</label>
+          <label class="opcion"><input type="radio" name="fJack" value="no">No, viene a compartir la jornada</label>
+        </div>
+        <div id="fInvitadoMsg" hidden class="aviso aviso-info" style="margin:0"></div>
+      </div>
+      <div class="campo" style="gap:8px">
+        <span>Su foto</span>
+        <div class="foto-fila">
+          <div class="foto-vacia" id="fotoVacia"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#D9B48A" stroke-width="1.8" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+          <img class="foto-prev" id="fotoPrev" alt="Foto elegida" hidden>
+          <div class="foto-btns">
+            <label class="btn btn-claro" style="border-color:#2B1A10">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B1A10" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+              <span id="txtCam">Sacar foto</span>
+              <input class="sr" type="file" accept="image/*" capture="environment" id="fCam">
+            </label>
+            <label class="btn btn-claro">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2B1A10" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 16l5-5 4 4 3-3 6 6"/></svg>
+              Elegir de la galería
+              <input class="sr" type="file" accept="image/*" id="fGal">
+            </label>
+          </div>
+        </div>
+        <span class="ayuda">Que se le vea bien la carita: es la foto que va a salir en la pantalla si gana.</span>
+      </div>
+      <div class="sep"></div>
+      <label class="check"><input type="checkbox" id="fBases" checked>
+        <span>Acepto las <button class="enlace-btn" type="button" data-legal="bases">bases y condiciones</button>, la <button class="enlace-btn" type="button" data-legal="privacidad">política de privacidad</button> y el <button class="enlace-btn" type="button" data-legal="imagenes">uso de imágenes</button>: la foto de mi compañero puede mostrarse en la web de Jack Fest, en la pantalla de los sorteos y en su página de Facebook.</span></label>
+    </form>
+
+    <div id="fMsg"></div>
+    <div class="aviso" style="padding:0 4px">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B1A10" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex-shrink:0"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      <span id="fNotaEnvio"></span>
+    </div>
+    <button class="btn btn-principal btn-ancho" type="button" id="fEnviar" style="min-height:58px; font-size:18px"></button>
+    <div style="height:24px"></div>
+  </div>
+</div>
+
+<!-- ============ PREINSCRIPCIÓN EXITOSA ============ -->
+<div class="pagina" id="vPreOk" hidden>
+  <div class="bloque" style="padding-top:30px; align-items:center; text-align:center; gap:16px">
+    <img id="preOkFoto" alt="" style="width:220px; height:220px; border-radius:50%; object-fit:cover; border:8px solid #fff; box-shadow:0 8px 24px rgba(43,26,16,.18)">
+    <span class="estado-pill">Anotado para el evento</span>
+    <h1 style="font-size:32px" id="preOkTitulo"></h1>
+    <p style="margin:0; font-size:17px" id="preOkTexto"></p>
+    <div id="misPre" style="width:100%"></div>
+    <button class="btn btn-principal btn-ancho" type="button" id="preOtro">Anotar otro peludo</button>
+    <button class="btn btn-claro btn-ancho" type="button" data-ir="inicio">Volver al inicio</button>
+  </div>
+</div>
+
+<!-- ============ CONFIRMAR ASISTENCIA (QR) ============ -->
+<div class="pagina" id="vQR" hidden>
+  <header class="barra">
+    <button class="marca" type="button" data-ir="inicio"><img class="logo" alt="" src=""><span class="nombre-evento"></span></button>
+  </header>
+  <div class="bloque" style="padding-top:8px; gap:16px">
+    <span class="estado-pill">Entrega de números abierta</span>
+    <h1 style="font-size:30px">¡Bienvenido a Jack Fest!</h1>
+    <p style="margin:0">¿Anotaste a tu compañero antes del evento? Escribí tu celular, confirmá que vino y recibí su número para el sorteo. Si no lo anotaste, hacelo ahora.</p>
+    <div class="form-caja">
+      <label class="campo">Tu celular
+        <input id="qCel" type="tel" inputmode="numeric" autocomplete="tel" maxlength="20" placeholder="3811234567">
+        <span class="ayuda">Código de área sin 0 y número sin 15: 10 números.</span></label>
+      <button class="btn btn-oscuro" type="button" id="qBuscar">Buscar mis compañeros</button>
+    </div>
+    <div id="qMsg"></div>
+    <div id="qResultado" class="elegir"></div>
+    <button class="btn btn-principal btn-ancho" type="button" id="qConfirmar" hidden style="min-height:58px; font-size:18px">Confirmar y recibir los números</button>
+    <div class="sep"></div>
+    <button class="btn btn-claro btn-ancho" type="button" id="qNuevo">No lo anoté: anotarlo ahora</button>
+    <div style="height:24px"></div>
+  </div>
+</div>
+
+<!-- ============ TARJETAS CON NÚMERO ============ -->
+<div class="v-tarjeta" id="vTarjeta" hidden>
+  <div class="pagina" style="padding:18px 16px 30px; gap:14px">
+    <p style="margin:0; text-align:center; font-size:15px; color:var(--kraft-claro)" id="tarjetaNota"></p>
+    <div id="tarjetas" style="display:flex; flex-direction:column; gap:16px"></div>
+    <button class="btn btn-linea" type="button" id="tCompartir" style="color:var(--crema)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 11l7.6-4.5M8.2 13l7.6 4.5"/></svg>Compartir</button>
+    <div id="tMsg" style="text-align:center; font-size:14px; color:var(--kraft)"></div>
+    <button class="btn btn-ancho" type="button" id="tOtro" style="background:var(--crema); color:var(--tinta)">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B1A10" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Inscribir otro compañero peludo</button>
+    <button class="enlace-btn" type="button" data-ir="lista" style="color:var(--kraft-claro)">Ver participantes del sorteo</button>
+  </div>
+</div>
+
+<!-- ============ LISTA ============ -->
+<div class="pagina" id="vLista" hidden>
+  <div class="bloque" style="padding-top:12px">
+    <div style="display:flex; align-items:center; gap:4px">
+      <button class="cerrar" type="button" data-ir="inicio" aria-label="Volver al inicio" style="margin-left:-12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B1A10" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <h1 style="font-size:26px">Participantes del sorteo</h1>
+    </div>
+    <p style="margin:0" id="listaBajada">Buscá a tu compañero y confirmá su número. Si no aparece, acercate a la mesa de recepción.</p>
+    <label class="buscador"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B4B33" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" id="buscar" placeholder="Nombre del perro o número" aria-label="Buscar por nombre del perro o número"></label>
+    <div id="lista" style="display:flex; flex-direction:column; gap:6px"></div>
+    <span style="font-size:13px; color:var(--suave); text-align:center" id="listaPie">Se actualiza sola con cada número nuevo.</span>
+    <div style="height:24px"></div>
+  </div>
+</div>
+
+<!-- ============ SPONSORS Y PREMIOS ============ -->
+<div class="pagina pagina-ancha" id="vSponsors" hidden>
+  <header class="barra">
+    <button class="marca" type="button" data-ir="inicio"><img class="logo" alt="" src=""><span class="nombre-evento"></span></button>
+    <div class="chips"><button class="chip-btn" type="button" data-ir="inicio">Inicio</button></div>
+  </header>
+  <div class="bloque" style="padding-top:8px">
+    <h1 style="font-size:32px">Ellos nos acompañan</h1>
+    <p style="margin:0">Empresas y emprendimientos que hacen posible Jack Fest. ¡Gracias!</p>
+    <div class="sp-grilla" id="spGrilla"></div>
+  </div>
+  <div class="bloque" id="bloqueParaTodos" hidden>
+    <h2 style="font-size:28px">Para todos los que vengan</h2>
+    <p style="margin:0">Regalitos, descuentos y más, para todos los compañeros que participen de la Jack Fest.</p>
+    <div class="sp-grilla" id="paraTodos"></div>
+  </div>
+  <div class="bloque" id="premios">
+    <h2 style="font-size:28px">Premios del sorteo</h2>
+    <p style="margin:0" id="prBajada">Estos son los premios confirmados hasta ahora. La lista crece a medida que se suman sponsors.</p>
+    <div class="pr-grilla" id="prGrilla"></div>
+  </div>
+  <footer>
+    <button class="btn btn-principal" type="button" data-ir="pre" id="spCta">¡Sumá a tu peludo a la Jack Fest!</button>
+    <button class="btn btn-claro" type="button" data-ir="sumate" id="spSumate">Sumate como sponsor</button>
+    <div class="redes-club" id="redesClub2"></div>
+    <div class="contactos-wa" id="contactosWa2"></div>
+  </footer>
+</div>
+
+<!-- ============ SUMATE COMO SPONSOR ============ -->
+<div class="pagina" id="vSumate" hidden>
+  <header class="barra">
+    <button class="marca" type="button" data-ir="inicio"><img class="logo" alt="" src=""><span class="nombre-evento"></span></button>
+    <div class="chips"><button class="chip-btn" type="button" data-ir="sponsors">Sponsors</button><button class="chip-btn" type="button" data-ir="inicio">Inicio</button></div>
+  </header>
+  <div class="bloque" style="padding-top:8px">
+    <h1 style="font-size:32px">Sumate como sponsor</h1>
+    <p style="margin:0">Cada año, empresas y emprendimientos de Tucumán hacen posible la Jack Fest. Estas son las formas de acompañarnos. Tocá una tarjeta para ver cómo funciona.</p>
+    <div class="flip" id="flip"></div>
+  </div>
+  <div class="bloque">
+    <div class="tarjeta-suave">
+      <h2 style="font-size:22px">Qué recibe tu empresa</h2>
+      <ul class="recibe">
+        <li>Mención en el momento de la entrega del premio</li>
+        <li>Tu logo y tus redes en la web de la Jack Fest, la que usan todas las familias para inscribirse</li>
+        <li>Foto con la familia ganadora para tus redes</li>
+        <li>Publicación de agradecimiento en las redes del club</li>
+        <li>Opción de estar presente en el evento difundiendo tu marca</li>
+      </ul>
+    </div>
+  </div>
+  <div class="bloque" id="sumLogosBloque">
+    <h2 style="font-size:22px">Ya nos acompañan</h2>
+    <div class="logos" id="sumLogos"></div>
+  </div>
+  <div class="bloque">
+    <h2 style="font-size:22px">Escribinos por WhatsApp</h2>
+    <div class="wa-grande" id="sumWa"></div>
+  </div>
+  <footer>
+    <div class="redes-club" id="redesClub3"></div>
+    <div class="contactos-wa" id="contactosWa3"></div>
+  </footer>
+</div>
+
+<!-- ============ FOTOS DEL DÍA ============ -->
+<div class="pagina" id="vFotos" hidden>
+  <header class="barra">
+    <button class="marca" type="button" data-ir="inicio"><img class="logo" alt="" src=""><span class="nombre-evento"></span></button>
+    <div class="chips"><button class="chip-btn" type="button" data-ir="inicio">Inicio</button></div>
+  </header>
+  <div class="bloque" style="padding-top:8px">
+    <h1 style="font-size:30px">Fotos de la Jack Fest 📸</h1>
+    <p style="margin:0" id="fdTexto"></p>
+    <div class="subida" id="fdSubida">
+      <label class="campo">Tu nombre <span class="ayuda">(opcional)</span><input id="fdAutor" type="text" maxlength="60" autocomplete="name"></label>
+      <label class="campo">Nombre de tu compañero <span class="ayuda">(opcional)</span><input id="fdPerro" type="text" maxlength="40" autocomplete="off"></label>
+      <label class="btn btn-principal btn-ancho" style="min-height:58px; font-size:18px">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B1A10" stroke-width="2" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+        <span id="fdBtnTxt">Subir mis fotos</span>
+        <input class="sr" type="file" accept="image/*" multiple id="fdArchivos">
+      </label>
+      <span class="ayuda">Podés elegir varias a la vez. Al subirlas, aceptás que se muestren en la web de Jack Fest. Subí fotos de la jornada, de tus compañeros y de la gente que esté de acuerdo en aparecer.</span>
+      <div id="fdMsg"></div>
+    </div>
+    <div class="fd-grilla" id="fdGrilla"></div>
+    <div style="height:24px"></div>
+  </div>
+</div>
+
+<!-- Hoja con textos legales -->
+<div class="velo" id="hojaVelo" hidden>
+  <div class="hoja" role="dialog" aria-modal="true" aria-labelledby="hojaTitulo">
+    <div class="hoja-cab"><h3 id="hojaTitulo" style="font-size:20px"></h3>
+      <button class="cerrar" type="button" id="hojaCerrar" aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B1A10" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="hoja-cuerpo" id="hojaCuerpo"></div>
+  </div>
+</div>
+
+<!-- Visor de fotos -->
+<div class="visor" id="visor" hidden>
+  <img id="visorImg" alt="">
+  <div class="pie" id="visorPie"></div>
+  <button class="cerrar" type="button" id="visorCerrar" aria-label="Cerrar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="flecha" type="button" id="visorAnt" aria-label="Foto anterior" style="left:10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="flecha" type="button" id="visorSig" aria-label="Foto siguiente" style="right:10px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var API = 'https://script.google.com/macros/s/AKfycbyfpDkoORz9lj8aJAyV-rmFfet4IAk2QEbwzZaVRWUeb_yp_FXwHaGR_H4gt-N7Qh4LRg/exec';
+  var B = document.body.dataset;
+  var CLAVE = B.clave || '';
+  var D = null;            // datos públicos
+  var offset = 0;          // reloj del servidor menos reloj del celular
+  var fotoData = '', fotoWeb = '';
+  var modoForm = 'pre';    // 'pre' (preinscripción) o 'evento' (inscripción en el parque)
+  var logoDatos = null;
+  var listaCache = [];
+  var galeriaIdx = 0, verTodosPerros = false, visorLista = [], timerFotos = null;
+  var tarjetasPng = [];
+  var timerCuenta = null, timerEstado = null, timerLista = null, timerPerros = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function run(fn) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    return new Promise(function (ok, mal) {
+      fetch(API, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }), headers: { 'Content-Type': 'text/plain;charset=utf-8' } })
+        .then(function (res) { return res.json(); })
+        .then(function (j) { if (j.ok) ok(j.r); else mal(new Error(j.error || 'Error')); })
+        .catch(mal);
+    });
+  }
+  function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
+  function leer(k, def) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+  function respaldo(img) {
+    img.addEventListener('error', function () {
+      var m = img.src.match(/thumbnail\?id=([-\w]+)&sz=w(\d+)/);
+      if (m && !img.dataset.alt) { img.dataset.alt = '1'; img.src = 'https://lh3.googleusercontent.com/d/' + m[1] + '=w' + m[2]; }
+    });
+  }
+  function bolilla(n, tam) {
+    var t = tam || 40;
+    return '<span class="bolilla" style="width:' + t + 'px;height:' + t + 'px"><span style="width:' + Math.round(t * .7) + 'px;height:' + Math.round(t * .7) + 'px;font-size:' + Math.round(t * .36) + 'px">' + esc(n) + '</span></span>';
+  }
+
+  /* ---------- Celular con formato fijo (igual que en el servidor) ---------- */
+  function normalizarCel(s) {
+    var d = String(s || '').replace(/\D/g, '');
+    if (d.indexOf('549') === 0 && d.length >= 12) d = d.slice(3);
+    else if (d.indexOf('54') === 0 && d.length >= 12) d = d.slice(2);
+    if (d.charAt(0) === '0') d = d.slice(1);
+    if (d.length === 12) { for (var a = 2; a <= 4; a++) { if (d.substr(a, 2) === '15') { d = d.slice(0, a) + d.slice(a + 2); break; } } }
+    return d;
+  }
+  function celOk(d) { return /^\d{10}$/.test(d); }
+  function formatearCampoCel(inp) {
+    inp.addEventListener('blur', function () { var d = normalizarCel(inp.value); if (celOk(d)) inp.value = d.slice(0, 3) + ' ' + d.slice(3); });
+  }
+  formatearCampoCel($('fCel')); formatearCampoCel($('qCel'));
+
+
+  /* ---------------- Cómo será la mañana ---------------- */
+  var pasoSel = 0;
+  function pintarManana() {
+    var M = D.manana || [];
+    $('bloqueManana').hidden = !M.length && !D.croquis;
+    $('pasos').hidden = $('vistaPaso').hidden = !M.length;
+    if (M.length) {
+      $('pasos').style.gridTemplateColumns = 'repeat(' + M.length + ', minmax(0, 1fr))';
+      $('pasos').innerHTML = M.map(function (m, i) {
+        return '<button type="button" class="paso' + (i === pasoSel ? ' on' : '') + '" data-paso="' + i + '" aria-pressed="' + (i === pasoSel) + '"><b>' + (i + 1) + '</b><small>' + esc(m.titulo) + '</small></button>';
+      }).join('');
+      var m = M[pasoSel];
+      $('vistaPaso').className = 'vista-paso' + (m.foto ? '' : ' sin-foto');
+      $('vistaPaso').innerHTML = (m.foto ? '<img src="' + esc(m.foto) + '" alt="">' : '') +
+        '<div>' + (m.hora ? '<span class="h">' + esc(m.hora) + ' h aprox.</span>' : '') + '<h3>' + esc(m.titulo) + '</h3><p>' + esc(m.texto) + '</p></div>';
+      $('vistaPaso').querySelectorAll('img').forEach(respaldo);
+      $('leyenda').innerHTML = M.map(function (x, i) { return '<span><i>' + (i + 1) + '</i>' + esc(x.titulo) + '</span>'; }).join('');
+    }
+    if (D.croquis) {
+      $('croquisCaja').hidden = false;
+      if (!$('croquisImg').getAttribute('src')) { $('croquisImg').src = D.croquis.chica; respaldo($('croquisImg')); }
+    }
+  }
+  $('pasos').onclick = function (e) { var b = e.target.closest('[data-paso]'); if (b) { pasoSel = Number(b.getAttribute('data-paso')); pintarManana(); } };
+  $('croquisBtn').onclick = function () { abrirVisor(0, [{ grande: D.croquis.grande, desc: 'Croquis del lugar' }]); };
+
+  /* ---------------- Ediciones anteriores ---------------- */
+  var anioSel = '', fotoSel = 0;
+  function aniosGaleria() {
+    var a = [];
+    (D.galeria || []).forEach(function (f) { if (f.anio && a.indexOf(f.anio) === -1) a.push(f.anio); });
+    (D.ediciones || []).forEach(function (e) { if (a.indexOf(e.anio) === -1 && D.galeria.some(function (f) { return f.anio === e.anio; })) a.push(e.anio); });
+    return a.sort();
+  }
+  function tieneEdiciones() { return aniosGaleria().length > 0; }
+  function pintarEdiciones() {
+    var A = aniosGaleria();
+    $('anios').hidden = !A.length;
+    if (!A.length) { $('edicion').innerHTML = ''; return; }
+    if (A.indexOf(anioSel) === -1) anioSel = A[A.length - 1];
+    $('anios').innerHTML = A.map(function (a) {
+      return '<button type="button" role="tab" data-anio="' + esc(a) + '" aria-selected="' + (a === anioSel) + '" class="' + (a === anioSel ? 'on' : '') + '">' + esc(a) + '</button>';
+    }).join('');
+    var fotos = D.galeria.filter(function (f) { return f.anio === anioSel; });
+    if (fotoSel >= fotos.length) fotoSel = 0;
+    var ed = (D.ediciones || []).filter(function (e) { return e.anio === anioSel; })[0] || {};
+    var f = fotos[fotoSel];
+    $('edicion').innerHTML = (f ? '<button type="button" class="ed-foto" data-edzoom="1" aria-label="Ampliar foto"><img src="' + esc(f.chica) + '" alt="' + esc(f.desc || 'Foto de Jack Fest ' + anioSel) + '"></button>' : '') +
+      (fotos.length > 1 ? '<div class="ed-minis" style="margin-top:8px">' + fotos.map(function (x, i) {
+        return '<button type="button" class="' + (i === fotoSel ? 'on' : '') + '" data-edfoto="' + i + '" aria-label="Foto ' + (i + 1) + '"><img loading="lazy" src="' + esc(x.chica) + '" alt=""></button>';
+      }).join('') + '</div>' : '') +
+      ((ed.fecha || ed.titulo || ed.texto) ? '<div style="margin-top:10px">' + (ed.fecha ? '<span class="ed-fecha">' + esc(ed.fecha) + '</span>' : '') +
+        (ed.titulo ? '<h3 class="ed-titulo">' + esc(ed.titulo) + '</h3>' : '') + (ed.texto ? '<p style="margin:4px 0 0">' + esc(ed.texto) + '</p>' : '') + '</div>' : '');
+    $('edicion').querySelectorAll('img').forEach(respaldo);
+  }
+  $('anios').onclick = function (e) { var b = e.target.closest('[data-anio]'); if (b) { anioSel = b.getAttribute('data-anio'); fotoSel = 0; pintarEdiciones(); } };
+  $('edicion').onclick = function (e) {
+    var m = e.target.closest('[data-edfoto]');
+    if (m) { fotoSel = Number(m.getAttribute('data-edfoto')); pintarEdiciones(); return; }
+    if (e.target.closest('[data-edzoom]')) abrirVisor(fotoSel, D.galeria.filter(function (f) { return f.anio === anioSel; }));
+  };
+
+  /* ---------------- Sumate como sponsor ---------------- */
+  var FORMAS_SP = [
+    ['Premio para el sorteo', 'Lo mencionamos al entregarlo y una familia se lo lleva a casa. Puede ser un producto, un kit o un servicio.'],
+    ['Regalitos para todos', 'Muestras, snacks o folletos que reciben todos los participantes de la jornada.'],
+    ['Servicio o voucher', 'Un baño, una consulta o un descuento. La familia ganadora te visita para usarlo.'],
+    ['Tu marca en el lugar', 'Un stand o una mesa para mostrar tus productos durante la mañana.']];
+  function pintarSumate() {
+    $('flip').innerHTML = FORMAS_SP.map(function (f) {
+      return '<div class="fc"><button type="button" aria-label="' + esc(f[0]) + ': ver cómo funciona"><div class="cara frente"><h3>' + esc(f[0]) + '</h3><small>Ver cómo funciona</small></div><div class="cara dorso">' + esc(f[1]) + '</div></button></div>';
+    }).join('');
+    $('sumLogos').innerHTML = D.sponsors.map(function (s) {
+      return '<div>' + (s.logo ? '<img loading="lazy" src="' + esc(s.logo) + '" alt="' + esc(s.nombre) + '">' : esc(s.nombre)) + '</div>';
+    }).join('');
+    $('sumLogos').querySelectorAll('img').forEach(respaldo);
+    $('sumLogosBloque').hidden = !D.sponsors.length;
+  }
+  $('flip').onclick = function (e) { var c = e.target.closest('.fc'); if (c) c.classList.toggle('on'); };
+
+  /* ---------------- Navegación ---------------- */
+  var vistas = { inicio: 'vInicio', form: 'vForm', preOk: 'vPreOk', qr: 'vQR', tarjeta: 'vTarjeta', lista: 'vLista', sponsors: 'vSponsors', fotos: 'vFotos', sumate: 'vSumate' };
+  function ir(v, ancla) {
+    if (v === 'pre') { abrirForm('pre'); return; }
+    if (v === 'premios') { v = 'sponsors'; ancla = 'premios'; }
+    Object.keys(vistas).forEach(function (k) { $(vistas[k]).hidden = k !== v; });
+    window.scrollTo(0, 0);
+    clearInterval(timerLista); clearInterval(timerPerros);
+    clearInterval(timerFotos);
+    if (v === 'lista') { cargarLista(); timerLista = setInterval(cargarLista, 30000); }
+    if (v === 'fotos') { pintarFotosDia(); cargarFotosDia(); timerFotos = setInterval(cargarFotosDia, 30000); }
+    if (v === 'inicio') timerPerros = setInterval(refrescarPerros, 60000);
+    if (v === 'sponsors') { pintarSponsors(); if (ancla) setTimeout(function () { $(ancla).scrollIntoView({ behavior: 'smooth' }); }, 80); }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ir]');
+    if (b) { e.preventDefault(); ir(b.getAttribute('data-ir')); return; }
+    var l = e.target.closest('[data-legal]');
+    if (l) { e.preventDefault(); abrirLegal(l.getAttribute('data-legal')); }
+  });
+
+  /* ---------------- Carga inicial ---------------- */
+  run('getDatosPublicos', CLAVE).then(function (d) {
+    D = d;
+    offset = d.inscripcion.ahora - Date.now();
+    pintarInicio();
+    $('cargador').hidden = true;
+    var enEvento = d.inscripcion.estado === 'abierta' && d.claveOk;
+    if (B.vista === 'lista') ir('lista');
+    else if (B.vista === 'pre') ir('pre');
+    else if (B.vista === 'sponsors') ir('sponsors');
+    else if (B.vista === 'premios') ir('premios');
+    else if (B.vista === 'fotos') ir('fotos');
+    else if (B.vista === 'sumate') ir('sumate');
+    else if (enEvento && CLAVE) ir('qr');
+    else ir('inicio');
+    pintarInscripcion();
+    if (d.inscripcion.estado !== 'abierta') timerEstado = setInterval(refrescarEstado, 30000);
+  }).catch(function () {
+    $('cargador').innerHTML = '<p style="max-width:300px;text-align:center">No pudimos cargar la página. Revisá la conexión y volvé a intentar.</p><button class="btn btn-principal" type="button" onclick="location.reload()">Reintentar</button>';
+  });
+
+  function pintarInicio() {
+    var e = D.evento;
+    document.querySelectorAll('.nombre-evento').forEach(function (n) { n.textContent = e.nombre; });
+    document.querySelectorAll('img.logo').forEach(function (i) { if (D.logo) { i.src = D.logo; respaldo(i); i.alt = e.organizador; } else i.hidden = true; });
+    $('huesoTexto').textContent = e.nombre.replace(/\s*\d{4}\s*$/, '') || 'JACKFEST!';
+    if (D.portada) { $('portada').src = D.portada; respaldo($('portada')); } else $('portada').hidden = true;
+    $('frase').textContent = e.frase;
+    $('fechaHora').innerHTML = '<strong>' + esc(e.fecha) + '</strong>' + (e.hora ? ' · ' + esc(e.hora) : '');
+    $('lugar').textContent = e.lugar;
+    $('descripcion').textContent = e.descripcion;
+    $('bloqueSobre').hidden = !e.descripcion;
+    $('organizador').textContent = e.organizador;
+    var redes = [[e.instagram, 'Instagram del club', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B4B33" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>'],
+      [e.facebook, 'Facebook del club', '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B4B33" stroke-width="2" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>']]
+      .filter(function (x) { return x[0]; })
+      .map(function (x) { return '<a href="' + esc(x[0]) + '" target="_blank" rel="noopener" aria-label="' + x[1] + '">' + x[2] + '</a>'; }).join('');
+    $('redesClub').innerHTML = redes; $('redesClub2').innerHTML = redes; $('redesClub3').innerHTML = redes;
+    var icWa = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F8A4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 1.8 2.6 4.4 5 5l1.2-1.4-1.9-1-.8.8c-.9-.4-1.8-1.3-2.2-2.2l.8-.8-1-1.9z"/></svg>';
+    var wa = (e.contactos || []).map(function (c) {
+      return '<a href="https://wa.me/' + esc(c.numero) + '" target="_blank" rel="noopener" aria-label="Escribile a ' + esc(c.nombre) + ' por WhatsApp">' + icWa + esc(c.nombre) + '</a>';
+    }).join('');
+    $('contactosWa').innerHTML = wa; $('contactosWa2').innerHTML = wa; $('contactosWa3').innerHTML = wa;
+    var msjSp = encodeURIComponent('¡Hola! Quiero sumarme como sponsor de la Jack Fest 🐾');
+    var waSp = (e.contactos || []).slice();
+    if (!waSp.length && e.whatsappSponsors) waSp = [{ nombre: 'Escribinos', numero: e.whatsappSponsors }];
+    $('sumWa').innerHTML = waSp.map(function (c) {
+      return '<a href="https://wa.me/' + esc(c.numero) + '?text=' + msjSp + '" target="_blank" rel="noopener" aria-label="Escribile a ' + esc(c.nombre) + ' por WhatsApp">' + icWa.replace('#1F8A4C', '#fff') + esc(c.nombre) + '</a>';
+    }).join('');
+    pintarManana();
+    pintarEdiciones();
+    pintarSumate();
+    pintarCta();
+    pintarPerros();
+    pintarBloqueFD();
+    ticPrevia(); setInterval(ticPrevia, 30000);
+
+    // Galería de ediciones anteriores
+    var g = $('galeria');
+    g.innerHTML = D.galeria.map(function (f, i) {
+      return '<button type="button" data-foto="' + i + '"' + (i > 4 ? ' hidden' : '') + ' aria-label="Ampliar foto"><img loading="lazy" src="' + esc(f.chica) + '" alt="' + esc(f.desc || 'Foto de Jack Fest') + '"></button>';
+    }).join('');
+    g.querySelectorAll('img').forEach(respaldo);
+    $('bloqueGaleria').hidden = !D.galeria.length;
+    g.hidden = tieneEdiciones();
+    $('verTodas').hidden = g.hidden || D.galeria.length <= 5;
+    $('verTodas').onclick = function () { g.querySelectorAll('[data-foto]').forEach(function (b) { b.hidden = false; }); this.hidden = true; };
+    g.onclick = function (ev) { var b = ev.target.closest('[data-foto]'); if (b) abrirVisor(Number(b.getAttribute('data-foto')), D.galeria); };
+
+    // Logos de sponsors
+    $('logos').innerHTML = D.sponsors.map(function (s) {
+      return '<div>' + (s.logo ? '<img loading="lazy" src="' + esc(s.logo) + '" alt="' + esc(s.nombre) + '">' : esc(s.nombre)) + '</div>';
+    }).join('');
+    $('logos').querySelectorAll('img').forEach(respaldo);
+    $('bloqueSponsors').hidden = !D.sponsors.length;
+
+    var r = leer('jf_responsable', null);
+    if (r) { $('fNombre').value = r.nombre || ''; $('fCel').value = r.celular || ''; $('qCel').value = r.celular || ''; }
+  }
+
+  /** Botón principal según el momento: preinscribir, confirmar en el parque o ver el sorteo */
+  function pintarCta() {
+    var b = $('ctaPrincipal');
+    if (D.inscripcion.estado === 'abierta' && D.claveOk) { $('ctaTexto').textContent = 'Pedir mi número para el sorteo'; b.onclick = function () { ir('qr'); }; }
+    else if (D.preinscripcion.abierta) { $('ctaTexto').textContent = '¡Sumá a tu peludo a la Jack Fest!'; b.onclick = function () { ir('pre'); }; }
+    else { $('ctaTexto').textContent = 'Sorteos y premios'; b.onclick = function () { $('inscripcion').scrollIntoView({ behavior: 'smooth' }); }; }
+    $('ctaPerros').hidden = !D.preinscripcion.abierta;
+    $('spCta').hidden = !D.preinscripcion.abierta;
+  }
+
+  function pintarPerros() {
+    var p = D.perros || [];
+    var total = (D.contadores && D.contadores.anotados) || p.length;
+    $('bloquePerros').hidden = !p.length && !D.preinscripcion.abierta;
+    $('contadorPerros').textContent = total ? (total === 1 ? '1 compañero anotado para la Jack Fest' : total + ' compañeros anotados para la Jack Fest') : 'Todavía no hay compañeros anotados. ¡Sé el primero!';
+    var max = verTodosPerros ? p.length : 12;
+    $('perros').innerHTML = p.slice(0, max).map(function (x) {
+      return '<div class="perro"><img loading="lazy" src="' + esc(x.foto) + '" alt="' + esc(x.perro) + '"><span>' + esc(x.perro) + '</span></div>';
+    }).join('');
+    $('perros').querySelectorAll('img').forEach(respaldo);
+    $('verMasPerros').hidden = verTodosPerros || p.length <= 12;
+  }
+  $('verMasPerros').onclick = function () { verTodosPerros = true; pintarPerros(); };
+  function refrescarPerros() {
+    Promise.all([run('getGaleriaPerros'), run('getContadores')]).then(function (r) {
+      D.perros = r[0]; D.contadores = r[1]; pintarPerros();
+      cargarFotosDia();
+      if (D.inscripcion.estado === 'pronto') pintarInscripcion();
+    }).catch(function () { });
+  }
+
+  /* ---------------- Sector del sorteo ---------------- */
+  function pintarInscripcion() {
+    var s = $('inscripcion');
+    var est = D.inscripcion.estado;
+    clearInterval(timerCuenta);
+    var esperando = (D.contadores && D.contadores.jacksEsperando) || 0;
+    var html = '<h2>Participantes del sorteo</h2>' +
+      '<p>Los sorteos son para los Jack Russell presentes en la Jack Fest. Cada uno recibe su número en el parque, escaneando el QR de la mesa de recepción.</p>' +
+      '<button class="enlace-flecha" type="button" data-ir="premios">Conocé los premios del sorteo →</button>';
+    if (est === 'pronto') {
+      html += '<div class="cuenta"><div><b id="cD">–</b><span>días</span></div><div><b id="cH">–</b><span>horas</span></div><div><b id="cM">–</b><span>minutos</span></div></div>' +
+        '<div class="anticipo">El día de la Jack Fest, acá vas a ver a los jackitos confirmados para el sorteo, cada uno con su número. Los números se entregan en el parque, a medida que cada uno escanea el QR de la mesa de recepción.' +
+        (esperando ? '<br><strong>' + (esperando === 1 ? 'Ya hay 1 Jack anotado esperando su número.' : 'Ya hay ' + esperando + ' Jack anotados esperando su número.') + '</strong>' : '') + '</div>';
+      if (D.preinscripcion.abierta) html += '<button class="btn btn-principal btn-ancho" type="button" data-ir="pre">Anotar a mi compañero</button>';
+    } else if (est === 'abierta') {
+      html += '<p style="font-weight:800; font-size:18px; color:var(--crema)">¡Ya se están entregando los números!</p>';
+      if (D.claveOk) html += '<button class="btn btn-principal btn-ancho" type="button" data-ir="qr">Pedir mi número para el sorteo</button>';
+      else html += '<div class="aviso aviso-info" style="color:var(--tinta)">' + (CLAVE ? 'El código que escaneaste ya venció. Volvé a escanear el QR de la mesa de recepción.' : 'Para pedir tu número, escaneá con la cámara del celular el código QR de la mesa de recepción.') + '</div>';
+    } else {
+      html += '<p style="font-weight:800; font-size:18px; color:var(--crema)">La entrega de números ya cerró. ¡Gracias por participar!</p>';
+    }
+    html += '<div id="misInicio"></div><button class="btn btn-linea" type="button" data-ir="lista" style="color:var(--crema)">Ver participantes del sorteo</button>';
+    s.innerHTML = html;
+    pintarMis($('misInicio'), true);
+    if (est === 'pronto') { tic(); timerCuenta = setInterval(tic, 1000); }
+  }
+  function ticPrevia() {
+    var falta = D && D.inscripcion.apertura ? D.inscripcion.apertura - (Date.now() + offset) : 0;
+    $('previa').hidden = falta <= 0;
+    if (falta <= 0) return;
+    var m = Math.floor(falta / 60000);
+    $('pD').textContent = Math.floor(m / 1440);
+    $('pH').textContent = Math.floor((m % 1440) / 60);
+    $('pM').textContent = m % 60;
+  }
+  function tic() {
+    if (!$('cD')) return;
+    var falta = D.inscripcion.apertura ? D.inscripcion.apertura - (Date.now() + offset) : 0;
+    if (falta <= 0) { $('cD').textContent = '0'; $('cH').textContent = '0'; $('cM').textContent = '0'; return; }
+    var m = Math.floor(falta / 60000);
+    $('cD').textContent = Math.floor(m / 1440);
+    $('cH').textContent = Math.floor((m % 1440) / 60);
+    $('cM').textContent = m % 60;
+  }
+  function refrescarEstado() {
+    run('getEstado', CLAVE).then(function (e) {
+      var antes = D.inscripcion.estado + '|' + D.preinscripcion.abierta;
+      D.inscripcion = e.inscripcion; D.preinscripcion = e.preinscripcion; D.claveOk = e.claveOk; D.exigeQR = e.exigeQR;
+      offset = e.inscripcion.ahora - Date.now();
+      if (antes !== D.inscripcion.estado + '|' + D.preinscripcion.abierta) { pintarInscripcion(); pintarCta(); pintarPerros(); }
+      if (e.inscripcion.estado === 'abierta') clearInterval(timerEstado);
+    }).catch(function () { });
+  }
+
+  function pintarMis(cont, oscuro) {
+    var mis = leer('jf_mis', []);
+    var pre = leer('jf_pre', []).filter(function (p) { return !mis.some(function (m) { return m.perro === p.perro; }); });
+    if (!cont) return;
+    if (!mis.length && !pre.length) { cont.innerHTML = ''; return; }
+    cont.innerHTML = '<div class="mis" style="' + (oscuro ? '' : 'background:var(--papel)') + '"><span style="font-size:14px">Desde este celular:</span>' +
+      mis.map(function (m) { return '<div class="mis-item">' + bolilla(m.n) + esc(m.perro) + '</div>'; }).join('') +
+      pre.map(function (m) { return '<div class="mis-item"><span style="width:40px;text-align:center">🐾</span>' + esc(m.perro) + ' <span style="font-weight:600;font-size:13px;opacity:.8">(' + (m.invitado ? 'invitado' : 'anotado, sin número todavía') + ')</span></div>'; }).join('') + '</div>';
+  }
+
+  /* ---------------- Sponsors y premios ---------------- */
+  var ic = {
+    web: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B4B33" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',
+    ig: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B4B33" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>',
+    fb: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B4B33" stroke-width="2" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></svg>',
+    otra: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B4B33" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>'
+  };
+  var pintadoSp = false;
+  var EMO = { regalo: '🎁', voucher: '🏷️', stand: '⛺', otro: '✨' };
+  function pintarSponsors() {
+    if (pintadoSp || !D) return;
+    pintadoSp = true;
+    $('spGrilla').innerHTML = D.sponsors.length ? D.sponsors.map(function (s) {
+      var destino = s.web || s.instagram || s.facebook || s.otra;
+      var logo = s.logo ? '<img loading="lazy" src="' + esc(s.logo) + '" alt="' + esc(s.nombre) + '">' : esc(s.nombre);
+      var redes = [['web', s.web, 'Sitio web'], ['ig', s.instagram, 'Instagram'], ['fb', s.facebook, 'Facebook'], ['otra', s.otra, 'Otra red']].filter(function (x) { return x[1]; })
+        .map(function (x) { return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener" aria-label="' + x[2] + ' de ' + esc(s.nombre) + '">' + ic[x[0]] + '</a>'; }).join('');
+      return '<div class="sp-card">' + (destino ? '<a class="sp-logo" href="' + esc(destino) + '" target="_blank" rel="noopener">' + logo + '</a>' : '<div class="sp-logo">' + logo + '</div>') +
+        '<h3>' + esc(s.nombre) + '</h3>' + (s.descripcion ? '<p>' + esc(s.descripcion) + '</p>' : '') +
+        (s.premios.length ? '<div class="sp-premios">' + s.premios.map(function (p) { return '<span>🎟️ Sorteo: ' + esc(p.nombre) + (p.cantidad > 1 ? ' ×' + p.cantidad : '') + '</span>'; }).join('') + '</div>' : '') +
+        ((s.aportes || []).length ? '<div class="aportes">' + s.aportes.map(function (a) { return '<div class="aporte"><b>' + EMO[a.tipo] + ' ' + esc(a.titulo) + '</b>' + esc(a.texto) + '</div>'; }).join('') + '</div>' : '') +
+        (redes ? '<div class="redes">' + redes + '</div>' : '') + '</div>';
+    }).join('') : '<p>Pronto vas a conocer a los sponsors de esta edición.</p>';
+    $('spGrilla').querySelectorAll('img').forEach(respaldo);
+
+    var todos = [];
+    D.sponsors.forEach(function (s) { (s.aportes || []).forEach(function (a) { if (a.tipo === 'regalo' || a.tipo === 'voucher') todos.push({ a: a, s: s }); }); });
+    $('bloqueParaTodos').hidden = !todos.length;
+    $('paraTodos').innerHTML = todos.map(function (x) {
+      return '<div class="sp-card"><h3>' + EMO[x.a.tipo] + ' ' + esc(x.a.titulo) + '</h3><p>' + esc(x.a.texto) + '</p>' +
+        '<div class="pr-sp">' + (x.s.logo ? '<img src="' + esc(x.s.logo) + '" alt="">' : '') + 'De ' + esc(x.s.nombre) + '</div></div>';
+    }).join('');
+    $('paraTodos').querySelectorAll('img').forEach(respaldo);
+
+    $('prGrilla').innerHTML = D.premios.length ? D.premios.map(function (p, i) {
+      var fotos = p.fotos || [];
+      return '<div class="pr-card"><div class="pr-foto">' + (fotos[0] ? '<img loading="lazy" id="prf' + i + '" src="' + esc(fotos[0]) + '" alt="' + esc(p.nombre) + '">' : '') +
+        (p.cantidad > 1 ? '<span class="pr-cant">' + p.cantidad + ' unidades</span>' : '') + '</div>' +
+        (fotos.length > 1 ? '<div class="pr-mini">' + fotos.map(function (f, k) { return '<button type="button" class="' + (k ? '' : 'on') + '" data-pr="' + i + '" data-src="' + esc(f) + '" aria-label="Ver foto ' + (k + 1) + '"><img loading="lazy" src="' + esc(f) + '" alt=""></button>'; }).join('') + '</div>' : '') +
+        '<div class="pr-txt"><h3>' + esc(p.nombre) + '</h3>' + (p.descripcion ? '<p>' + esc(p.descripcion) + '</p>' : '') +
+        '<div class="pr-sp">' + (p.sponsorLogo ? '<img src="' + esc(p.sponsorLogo) + '" alt="">' : '') + 'Lo aporta ' + esc(p.sponsor) + '</div></div></div>';
+    }).join('') : '<p>Muy pronto vas a ver acá los premios confirmados.</p>';
+    $('prGrilla').querySelectorAll('img').forEach(respaldo);
+    $('prGrilla').onclick = function (e) {
+      var b = e.target.closest('[data-pr]'); if (!b) return;
+      var i = b.getAttribute('data-pr');
+      $('prf' + i).src = b.getAttribute('data-src');
+      b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    };
+    $('prBajada').hidden = !D.premios.length;
+  }
+
+  /* ---------------- Textos legales y visor ---------------- */
+  function abrirLegal(clave) {
+    var t = (D && D.textos[clave]) || { titulo: '', texto: '' };
+    $('hojaTitulo').textContent = t.titulo;
+    $('hojaCuerpo').innerHTML = String(t.texto).split(/\n\s*\n/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
+    $('hojaVelo').hidden = false;
+  }
+  $('hojaCerrar').onclick = function () { $('hojaVelo').hidden = true; };
+  $('hojaVelo').onclick = function (e) { if (e.target === this) this.hidden = true; };
+  /** lista = [{ grande, desc }]; si no se pasa, sigue con la última usada */
+  function abrirVisor(i, lista) {
+    if (lista) visorLista = lista;
+    if (!visorLista.length) return;
+    galeriaIdx = (i + visorLista.length) % visorLista.length;
+    var it = visorLista[galeriaIdx];
+    var img = $('visorImg');
+    img.dataset.alt = '';
+    img.src = it.grande;
+    img.alt = it.desc || 'Foto de Jack Fest';
+    $('visorPie').textContent = it.pie || '';
+    var varias = visorLista.length > 1;
+    $('visorAnt').hidden = !varias; $('visorSig').hidden = !varias;
+    $('visor').hidden = false;
+  }
+  respaldo($('visorImg'));
+  $('visorCerrar').onclick = function () { $('visor').hidden = true; };
+  $('visorAnt').onclick = function () { abrirVisor(galeriaIdx - 1); };
+  $('visorSig').onclick = function () { abrirVisor(galeriaIdx + 1); };
+  $('visor').onclick = function (e) { if (e.target === this) this.hidden = true; };
+
+  /* ---------------- Fotos del día ---------------- */
+  function listaVisorFD() {
+    return (D.fotosDia.fotos || []).map(function (f) {
+      var pie = [f.perro, f.autor ? 'por ' + f.autor : ''].filter(Boolean).join(' · ');
+      return { grande: f.grande, desc: f.perro || 'Foto de la Jack Fest', pie: pie };
+    });
+  }
+  function grillaFD(cont, max) {
+    var fotos = (D.fotosDia.fotos || []).slice(0, max || 300);
+    cont.innerHTML = fotos.map(function (f, i) {
+      return '<button type="button" data-fd="' + i + '" aria-label="Ampliar foto"><img loading="lazy" src="' + esc(f.chica) + '" alt="' + esc(f.perro || 'Foto de la Jack Fest') + '"></button>';
+    }).join('');
+    cont.querySelectorAll('img').forEach(respaldo);
+    cont.onclick = function (e) { var b = e.target.closest('[data-fd]'); if (b) abrirVisor(Number(b.getAttribute('data-fd')), listaVisorFD()); };
+  }
+  function pintarBloqueFD() {
+    var fd = D.fotosDia || { abierta: false, total: 0, fotos: [] };
+    $('bloqueFotosDia').hidden = !fd.abierta && !fd.total;
+    if ($('bloqueFotosDia').hidden) return;
+    $('fdBajada').textContent = fd.abierta
+      ? (fd.total ? 'Ya hay ' + (fd.total === 1 ? '1 foto' : fd.total + ' fotos') + ' de la jornada. ¡Sumá las tuyas!' : '¿Sacaste fotos? Subilas y compartilas con todos.')
+      : 'Así se vivió la Jack Fest.';
+    grillaFD($('fdInicio'), 6);
+    $('fdBoton').textContent = fd.abierta ? 'Ver y subir fotos' : 'Ver todas las fotos';
+  }
+  function pintarFotosDia() {
+    var fd = D.fotosDia;
+    $('fdSubida').hidden = !fd.abierta;
+    $('fdTexto').textContent = fd.abierta
+      ? 'Compartí las fotos de la jornada: tus compañeros, los juegos, los amigos. Aparecen acá al instante.'
+      : (fd.total ? 'La subida de fotos ya cerró. ¡Gracias por compartir!' : 'El día de la Jack Fest vas a poder subir acá las fotos de la jornada.');
+    grillaFD($('fdGrilla'));
+    if (fd.abierta && !fd.total) $('fdGrilla').innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--suave)">Todavía no hay fotos. ¡Subí la primera!</p>';
+  }
+  function cargarFotosDia() {
+    if (subiendoFD) return;
+    run('getFotosDia').then(function (fd) { D.fotosDia = fd; pintarFotosDia(); pintarBloqueFD(); }).catch(function () { });
+  }
+  var subiendoFD = false;
+  var rFD = leer('jf_responsable', null);
+  if (rFD && rFD.nombre) $('fdAutor').value = rFD.nombre;
+  function fdMensaje(tipo, html) { $('fdMsg').innerHTML = tipo ? '<div class="aviso aviso-' + tipo + '"><span>' + html + '</span></div>' : ''; }
+  $('fdArchivos').addEventListener('change', function (e) {
+    var archivos = Array.prototype.slice.call(e.target.files || []);
+    e.target.value = '';
+    if (!archivos.length || subiendoFD) return;
+    if (archivos.length > 15) { fdMensaje('info', 'Podés subir hasta 15 fotos por vez. Subimos las primeras 15.'); archivos = archivos.slice(0, 15); }
+    subiendoFD = true;
+    var bien = 0, mal = 0, cerrada = false;
+    var lbl = $('fdBtnTxt').parentNode; lbl.style.pointerEvents = 'none'; lbl.style.opacity = '.6';
+    archivos.reduce(function (cadena, f, i) {
+      return cadena.then(function () {
+        if (cerrada) return;
+        $('fdBtnTxt').textContent = 'Subiendo ' + (i + 1) + ' de ' + archivos.length + '…';
+        return comprimir(f, 1600, 0.82).then(function (r) {
+          return run('subirFotoDia', { foto: r.grande, autor: $('fdAutor').value.trim(), perro: $('fdPerro').value.trim() });
+        }).then(function (res) {
+          if (res.ok) { bien++; D.fotosDia.fotos.unshift(res.foto); D.fotosDia.total++; pintarFotosDia(); }
+          else if (res.motivo === 'cerrada') cerrada = true;
+          else mal++;
+        }).catch(function () { mal++; });
+      });
+    }, Promise.resolve()).then(function () {
+      subiendoFD = false;
+      lbl.style.pointerEvents = ''; lbl.style.opacity = '';
+      $('fdBtnTxt').textContent = 'Subir más fotos';
+      if (cerrada) { D.fotosDia.abierta = false; pintarFotosDia(); return fdMensaje('info', 'La subida de fotos ya cerró.'); }
+      if (bien) guardar('jf_responsable', Object.assign(leer('jf_responsable', {}) || {}, { nombre: $('fdAutor').value.trim() || (rFD && rFD.nombre) || '' }));
+      fdMensaje(mal ? 'error' : 'ok', (bien ? '¡Listo! ' + (bien === 1 ? 'Se subió 1 foto.' : 'Se subieron ' + bien + ' fotos.') : '') + (mal ? ' No pudimos subir ' + (mal === 1 ? '1 foto' : mal + ' fotos') + '. Revisá la señal y volvé a intentar.' : ''));
+      pintarBloqueFD();
+    });
+  });
+
+  /* ---------------- Formulario ---------------- */
+  function abrirForm(modo) {
+    modoForm = modo;
+    var pre = modo === 'pre';
+    $('fPill').textContent = pre ? 'Inscripción al evento' : 'Inscripción en el parque';
+    $('fTitulo').textContent = pre ? '¿Vas a participar de la Jack Fest? 🐾' : '¡Bienvenidos a la Jack Fest!';
+    $('fBajada').innerHTML = pre
+      ? '¡Anotá a tu peludo y preparate para compartir una jornada especial! Este formulario es para participar del evento.<br><br><strong>El número para el sorteo se pide el mismo día:</strong> al llegar, escaneás el QR que va a estar en la mesa de recepción y confirmás que tu compañero vino. Si venís con más de un perro, anotalos de a uno.'
+      : 'Anotá a tu compañero. Si es Jack Russell, recibe al instante su número para el sorteo. Si venís con más de un perro, anotalos de a uno: cada uno recibe su propio número.';
+    $('fNotaEnvio').innerHTML = pre
+      ? '<strong>Después de tocar el botón, esperá unos segundos</strong> hasta ver la confirmación.'
+      : '<strong>Después de tocar el botón, esperá unos segundos.</strong> Si recibe número, descargá la tarjeta o sacale una captura: la vas a mostrar si ganás.';
+    $('fEnviar').textContent = textoBoton();
+    actualizarJack();
+    var cerrado = pre ? !D.preinscripcion.abierta : !(D.inscripcion.estado === 'abierta' && D.claveOk);
+    $('fCerrado').innerHTML = !cerrado ? '' : '<div class="aviso aviso-info">' + (pre
+      ? (D.inscripcion.estado === 'abierta' ? 'La inscripción previa ya terminó. Si estás en el parque, escaneá el QR de la mesa de recepción para anotar a tu compañero.' : 'La inscripción al evento no está disponible en este momento.')
+      : 'Para anotar a tu compañero, escaneá el QR de la mesa de recepción.') + '</div>';
+    $('formulario').hidden = cerrado; $('fEnviar').hidden = cerrado; $('fNotaEnvio').parentNode.hidden = cerrado;
+    mensaje('', '');
+    pintarMis($('misForm'), false);
+    Object.keys(vistas).forEach(function (k) { $(vistas[k]).hidden = k !== 'form'; });
+    window.scrollTo(0, 0);
+  }
+
+  function comprimir(archivo, max, calidad) {
+    return new Promise(function (ok, mal) {
+      var url = URL.createObjectURL(archivo);
+      var img = new Image();
+      img.onload = function () {
+        function hacer(m, q) {
+          var w = img.naturalWidth, h = img.naturalHeight;
+          var s = Math.min(1, m / Math.max(w, h));
+          var cv = document.createElement('canvas');
+          cv.width = Math.round(w * s); cv.height = Math.round(h * s);
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          return cv.toDataURL('image/jpeg', q);
+        }
+        var grande = hacer(max, calidad), chica = hacer(500, 0.78);
+        URL.revokeObjectURL(url);
+        ok({ grande: grande, chica: chica });
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); mal(new Error('foto')); };
+      img.src = url;
+    });
+  }
+  function alElegirFoto(e) {
+    var f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    mensaje('', '');
+    comprimir(f, 1200, 0.82).then(function (r) {
+      fotoData = r.grande; fotoWeb = r.chica;
+      $('fotoPrev').src = fotoData; $('fotoPrev').hidden = false; $('fotoVacia').hidden = true;
+      $('txtCam').textContent = 'Sacar otra foto';
+    }).catch(function () { mensaje('error', 'No pudimos leer esa foto. Probá con otra o sacala de nuevo.'); });
+  }
+  $('fCam').addEventListener('change', alElegirFoto);
+  $('fGal').addEventListener('change', alElegirFoto);
+
+  function mensaje(tipo, html) {
+    $('fMsg').innerHTML = tipo ? '<div class="aviso aviso-' + tipo + '"><span>' + html + '</span></div>' : '';
+    if (tipo) $('fMsg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  function botonEnviando(si) {
+    var b = $('fEnviar');
+    b.disabled = si;
+    b.innerHTML = si ? '<span class="cargando"></span> Enviando… no cierres esta pantalla' : textoBoton();
+  }
+  function valorJack() { var r = document.querySelector('input[name=fJack]:checked'); return r ? r.value : ''; }
+  function textoBoton() {
+    if (modoForm === 'pre') return 'Anotar a mi compañero para el evento';
+    return valorJack() === 'no' ? 'Anotar a mi compañero' : 'Anotar y recibir el número';
+  }
+  var TXT_INVITADO = '¡Qué lindo que vengan! La Jack Fest está abierta a todos los perros y sus familias. Como es el encuentro del Jack Russell Terrier Club, los sorteos son para los Jack. Tu compañero queda anotado como invitado: va a aparecer en la galería y recibe los regalitos que los sponsors preparan para todos.';
+  function actualizarJack() {
+    var v = valorJack();
+    $('fInvitadoMsg').hidden = v !== 'no';
+    $('fInvitadoMsg').textContent = TXT_INVITADO;
+    if (!$('fEnviar').disabled) $('fEnviar').textContent = textoBoton();
+  }
+  document.querySelectorAll('input[name=fJack]').forEach(function (r) { r.addEventListener('change', actualizarJack); });
+  $('fEnviar').onclick = function () { enviar(false); };
+
+  function enviar(confirmarDuplicado) {
+    var datos = {
+      clave: CLAVE,
+      nombre: $('fNombre').value.trim(),
+      celular: $('fCel').value.trim(),
+      perro: $('fPerro').value.trim(),
+      foto: fotoData,
+      fotoWeb: fotoWeb,
+      noMostrar: false,
+      aceptaBases: $('fBases').checked,
+      aceptaFacebook: $('fBases').checked,
+      esJack: valorJack() !== 'no',
+      confirmarDuplicado: !!confirmarDuplicado
+    };
+    if (datos.nombre.length < 3) return mensaje('error', 'Escribí tu nombre y apellido.');
+    if (!celOk(normalizarCel(datos.celular))) return mensaje('error', 'Revisá el celular: código de área sin 0 y número sin 15, 10 números en total. Ej.: 381 1234567');
+    if (!datos.perro) return mensaje('error', 'Escribí el nombre de tu compañero.');
+    if (!valorJack()) return mensaje('error', 'Contanos si tu compañero es Jack Russell.');
+    if (!datos.foto) return mensaje('error', 'Falta la foto de tu compañero.');
+    if (!datos.aceptaBases) return mensaje('error', 'Para anotarte tenés que dejar marcada la casilla de autorización.');
+    mensaje('', '');
+    botonEnviando(true);
+    run(modoForm === 'pre' ? 'preinscribir' : 'inscribir', datos).then(function (r) {
+      botonEnviando(false);
+      if (r.ok) return (modoForm === 'pre' || r.invitado) ? exitoPre(r) : exitoEvento([{ numero: r.numero, perro: r.perro, nombre: r.nombre, foto: fotoData }]);
+      if (r.motivo === 'duplicado') {
+        mensaje('info', 'Con este celular ya hay un compañero llamado <strong>' + esc(r.perro) + '</strong>' + (r.numero ? ' (n.º ' + esc(r.numero) + ')' : ', ya anotado') + '. Si es el mismo, no hace falta volver a anotarlo.' +
+          '<div style="margin-top:10px"><button class="btn btn-oscuro" type="button" id="dupSi" style="min-height:44px;font-size:15px">Es otro perro, anotarlo</button></div>');
+        $('dupSi').onclick = function () { enviar(true); };
+        return;
+      }
+      if (r.motivo === 'clave') return mensaje('error', 'El código del QR venció. Volvé a escanear el QR de la mesa de recepción: tus datos quedan cargados.');
+      if (r.motivo === 'cerrada') return mensaje('error', modoForm === 'pre' ? 'Las inscripciones al evento no están abiertas en este momento.' : 'La entrega de números no está abierta en este momento.');
+      mensaje('error', esc(r.mensaje || 'No se pudo completar. Volvé a intentar.'));
+    }).catch(function () {
+      botonEnviando(false);
+      mensaje('error', 'No pudimos conectarnos. Revisá la señal y volvé a tocar el botón. Si ya habías enviado, te va a avisar que tu compañero está anotado.');
+    });
+  }
+
+  function recordarResponsable() { guardar('jf_responsable', { nombre: $('fNombre').value.trim(), celular: $('fCel').value.trim() }); }
+  function limpiarPerro() {
+    $('fPerro').value = ''; fotoData = ''; fotoWeb = '';
+    $('fotoPrev').hidden = true; $('fotoVacia').hidden = false; $('txtCam').textContent = 'Sacar foto';
+    document.querySelectorAll('input[name=fJack]').forEach(function (r) { r.checked = false; });
+  }
+
+  function exitoPre(r) {
+    var pre = leer('jf_pre', []); pre.push({ perro: r.perro, invitado: !!r.invitado }); guardar('jf_pre', pre);
+    recordarResponsable();
+    $('preOkFoto').src = fotoData;
+    $('preOkFoto').alt = r.perro;
+    $('preOkTitulo').textContent = '¡' + r.perro + ' ya está anotado para la Jack Fest!';
+    $('preOkTexto').textContent = r.invitado ? TXT_INVITADO
+      : 'Al llegar al parque, pedí su número para el sorteo: escaneá el QR que va a estar en la mesa de recepción, escribí tu celular y confirmá que vino. Ese número es el que participa de los sorteos.';
+    $('preOtro').onclick = function () { limpiarPerro(); abrirForm(modoForm); setTimeout(function () { $('fPerro').focus(); }, 300); };
+    pintarMis($('misPre'), false);
+    refrescarPerros();
+    Object.keys(vistas).forEach(function (k) { $(vistas[k]).hidden = k !== 'preOk'; });
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------------- Confirmación de asistencia con el QR ---------------- */
+  var encontrados = [];
+  function qMensaje(tipo, html) { $('qMsg').innerHTML = tipo ? '<div class="aviso aviso-' + tipo + '"><span>' + html + '</span></div>' : ''; }
+  $('qBuscar').onclick = function () {
+    var cel = $('qCel').value;
+    if (!celOk(normalizarCel(cel))) return qMensaje('error', 'Revisá el celular: código de área sin 0 y número sin 15, 10 números en total.');
+    var b = this; b.disabled = true; b.innerHTML = '<span class="cargando"></span> Buscando…';
+    qMensaje('', ''); $('qResultado').innerHTML = ''; $('qConfirmar').hidden = true;
+    run('buscarPerros', CLAVE, cel).then(function (r) {
+      b.disabled = false; b.textContent = 'Buscar mis compañeros';
+      if (!r.ok) return qMensaje('error', r.motivo === 'clave' ? 'El código del QR venció. Volvé a escanearlo.' : (r.motivo === 'cerrada' ? 'Las inscripciones no están abiertas.' : esc(r.mensaje || 'No se pudo buscar.')));
+      encontrados = r.perros;
+      if (!encontrados.length) return qMensaje('info', 'No encontramos compañeros anotados con ese celular. Revisá el número o inscribilos ahora con el botón de abajo.');
+      guardar('jf_responsable', { nombre: encontrados[0].responsable, celular: cel });
+      $('fNombre').value = encontrados[0].responsable; $('fCel').value = cel;
+      $('qResultado').innerHTML = '<span style="font-weight:700">Marcá los que vinieron hoy:</span>' + encontrados.map(function (p, i) {
+        if (p.numero) return '<div class="ya">' + bolilla(p.numero, 40) + esc(p.perro) + ' · ya tiene número</div>';
+        if (p.invitado) return '<div class="ya"><span style="width:40px;text-align:center">🐾</span>' + esc(p.perro) + ' · invitado, no necesita número</div>';
+        return '<label><input type="checkbox" data-i="' + i + '" checked>' + esc(p.perro) + '</label>';
+      }).join('');
+      $('qConfirmar').hidden = !encontrados.some(function (p) { return !p.numero && !p.invitado; });
+      if ($('qConfirmar').hidden) qMensaje('ok', encontrados.some(function (p) { return p.numero; }) ? 'Tus compañeros ya tienen su número. Podés verlos en «Participantes del sorteo».' : '¡Bienvenidos! Los compañeros invitados no necesitan número: disfruten la jornada.');
+    }).catch(function () { b.disabled = false; b.textContent = 'Buscar mis compañeros'; qMensaje('error', 'No pudimos conectarnos. Revisá la señal y volvé a intentar.'); });
+  };
+  $('qConfirmar').onclick = function () {
+    var ids = [];
+    $('qResultado').querySelectorAll('input[type=checkbox]').forEach(function (c) { if (c.checked) ids.push(encontrados[Number(c.getAttribute('data-i'))].id); });
+    if (!ids.length) return qMensaje('error', 'Marcá al menos un compañero.');
+    var b = this; b.disabled = true; b.innerHTML = '<span class="cargando"></span> Confirmando… no cierres esta pantalla';
+    run('confirmarAsistencia', CLAVE, $('qCel').value, ids).then(function (r) {
+      b.disabled = false; b.textContent = 'Confirmar y recibir los números';
+      if (!r.ok) return qMensaje('error', r.motivo === 'clave' ? 'El código del QR venció. Volvé a escanearlo.' : esc(r.mensaje || 'No se pudo confirmar.'));
+      if (!r.perros.length) return qMensaje('info', 'No había compañeros para confirmar.');
+      exitoEvento(r.perros);
+    }).catch(function () { b.disabled = false; b.textContent = 'Confirmar y recibir los números'; qMensaje('error', 'No pudimos conectarnos. Volvé a tocar el botón: si ya se habían confirmado, vas a ver los mismos números.'); });
+  };
+  $('qNuevo').onclick = function () { limpiarPerro(); if ($('qCel').value) $('fCel').value = $('qCel').value; abrirForm('evento'); };
+
+  /* ---------------- Tarjetas con número ---------------- */
+  function exitoEvento(perros) {
+    var mis = leer('jf_mis', []);
+    perros.forEach(function (p) { if (!mis.some(function (m) { return m.n === p.numero; })) mis.push({ n: p.numero, perro: p.perro }); });
+    guardar('jf_mis', mis);
+    if ($('fNombre').value) recordarResponsable();
+    $('tarjetas').innerHTML = '<div style="text-align:center;padding:30px"><span class="cargando" style="border-top-color:#fff"></span></div>';
+    $('tMsg').textContent = '';
+    Object.keys(vistas).forEach(function (k) { $(vistas[k]).hidden = k !== 'tarjeta'; });
+    window.scrollTo(0, 0);
+    Promise.all(perros.map(function (p) { return dibujarTarjeta(p, p.foto); })).then(function (pngs) {
+      tarjetasPng = pngs.map(function (png, i) { return { png: png, nombre: 'jackfest-' + perros[i].numero + '.png' }; });
+      $('tarjetas').innerHTML = pngs.map(function (png, i) {
+        return '<div style="display:flex;flex-direction:column;gap:10px"><img class="tarjeta-img fade-in" src="' + png + '" alt="Tarjeta de ' + esc(perros[i].perro) + ', número ' + perros[i].numero + '">' +
+          '<a class="btn btn-principal" download="jackfest-' + perros[i].numero + '.png" href="' + png + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2B1A10" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar la tarjeta de ' + esc(perros[i].perro) + '</a></div>';
+      }).join('');
+      $('tarjetaNota').textContent = perros.length > 1
+        ? 'Guardá estas tarjetas (o sacales una captura). Si sale uno de estos números, mostrá la tarjeta para retirar el premio.'
+        : 'Guardá esta tarjeta (o sacale una captura). Si sale el ' + perros[0].numero + ', mostrala para retirar el premio.';
+    });
+  }
+  $('tOtro').onclick = function () { limpiarPerro(); abrirForm('evento'); setTimeout(function () { $('fPerro').focus(); }, 300); };
+  $('tCompartir').onclick = function () {
+    Promise.all(tarjetasPng.map(function (t) { return fetch(t.png).then(function (r) { return r.blob(); }).then(function (b) { return new File([b], t.nombre, { type: 'image/png' }); }); }))
+      .then(function (files) {
+        if (navigator.canShare && navigator.canShare({ files: files })) return navigator.share({ files: files, title: 'Jack Fest' });
+        throw new Error('no');
+      }).catch(function (e) {
+        if (e && e.name === 'AbortError') return;
+        $('tMsg').textContent = 'Si no se abre el menú para compartir, mantené presionada la tarjeta para guardarla.';
+      });
+  };
+
+  function cargarImg(src) {
+    return new Promise(function (ok) { if (!src) return ok(null); var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = src; });
+  }
+  function obtenerLogo() {
+    if (logoDatos !== null) return Promise.resolve(logoDatos);
+    return run('getLogoDatos').then(function (d) { logoDatos = d || ''; return logoDatos; }).catch(function () { logoDatos = ''; return ''; });
+  }
+  function envolver(ctx, texto, maxAncho) {
+    var palabras = texto.split(' '), lineas = [], linea = '';
+    palabras.forEach(function (p) { var prueba = linea ? linea + ' ' + p : p; if (ctx.measureText(prueba).width > maxAncho && linea) { lineas.push(linea); linea = p; } else linea = prueba; });
+    if (linea) lineas.push(linea);
+    return lineas;
+  }
+  function dibujarTarjeta(r, foto) {
+    var fuentes = document.fonts ? Promise.all([document.fonts.load('800 60px "Bricolage Grotesque"'), document.fonts.load('700 30px "Nunito Sans"')]).catch(function () { }) : Promise.resolve();
+    return Promise.all([obtenerLogo().then(cargarImg), cargarImg(foto), fuentes]).then(function (res) {
+      var logo = res[0], img = res[1];
+      var W = 1080, H = 1350;
+      var cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      var c = cv.getContext('2d');
+      c.fillStyle = '#FFF7EC'; c.fillRect(0, 0, W, H);
+      c.fillStyle = '#F47A12'; c.fillRect(0, H - 26, W, 26);
+      if (logo) c.drawImage(logo, 60, 50, 130, 130);
+      c.fillStyle = '#2B1A10'; c.font = '800 50px "Bricolage Grotesque", sans-serif'; c.textBaseline = 'middle';
+      c.fillText('¡Bienvenido a Jack Fest!', logo ? 215 : 60, 98);
+      c.fillStyle = '#6B4B33'; c.font = '600 30px "Nunito Sans", sans-serif';
+      c.fillText((D.evento.fecha + ' · ' + D.evento.lugar.split(',').pop().trim()).slice(0, 52), logo ? 215 : 60, 148);
+      var cx = W / 2, cy = 560, rad = 300;
+      c.save(); c.beginPath(); c.arc(cx, cy, rad + 14, 0, Math.PI * 2); c.fillStyle = '#FFFFFF'; c.shadowColor = 'rgba(43,26,16,.2)'; c.shadowBlur = 30; c.fill(); c.restore();
+      if (img) {
+        c.save(); c.beginPath(); c.arc(cx, cy, rad, 0, Math.PI * 2); c.clip();
+        var s = Math.max((rad * 2) / img.naturalWidth, (rad * 2) / img.naturalHeight);
+        var w = img.naturalWidth * s, h = img.naturalHeight * s;
+        c.drawImage(img, cx - w / 2, cy - h / 2, w, h); c.restore();
+      }
+      var bx = cx + 235, by = cy + 220, br = 120;
+      var gr = c.createRadialGradient(bx - 40, by - 45, 10, bx, by, br);
+      gr.addColorStop(0, '#FFB46E'); gr.addColorStop(.6, '#F47A12'); gr.addColorStop(1, '#D9590B');
+      c.save(); c.shadowColor = 'rgba(43,26,16,.3)'; c.shadowBlur = 24; c.beginPath(); c.arc(bx, by, br, 0, Math.PI * 2); c.fillStyle = gr; c.fill(); c.restore();
+      c.beginPath(); c.arc(bx, by, 84, 0, Math.PI * 2); c.fillStyle = '#FFFFFF'; c.fill();
+      c.fillStyle = '#2B1A10'; c.textAlign = 'center'; c.font = '800 ' + (String(r.numero).length > 2 ? 72 : 92) + 'px "Bricolage Grotesque", sans-serif';
+      c.fillText(String(r.numero), bx, by + 4);
+      c.font = '800 66px "Bricolage Grotesque", sans-serif';
+      var lineas = envolver(c, '¡' + r.perro + ' ya participa del sorteo!', W - 140);
+      var y = 1000;
+      lineas.slice(0, 2).forEach(function (l) { c.fillText(l, W / 2, y); y += 76; });
+      c.font = '600 36px "Nunito Sans", sans-serif'; c.fillStyle = '#6B4B33';
+      c.fillText('Número de sorteo', W / 2 - 60, y + 30);
+      c.font = '800 70px "Bricolage Grotesque", sans-serif'; c.fillStyle = '#B8460B';
+      c.textAlign = 'left'; c.fillText(String(r.numero), W / 2 + 100, y + 30);
+      c.textAlign = 'center'; c.fillStyle = '#2B1A10'; c.font = '700 38px "Nunito Sans", sans-serif';
+      c.fillText('Responsable: ' + r.nombre, W / 2, y + 115);
+      return cv.toDataURL('image/png');
+    });
+  }
+
+  /* ---------------- Lista pública ---------------- */
+  function cargarLista() { run('getLista').then(function (l) { listaCache = l; filtrarLista(); }).catch(function () { }); }
+  function filtrarLista() {
+    var q = $('buscar').value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    var mis = leer('jf_mis', []).map(function (m) { return m.n; });
+    var l = listaCache.filter(function (x) {
+      if (!q) return true;
+      return String(x.n) === q || x.perro.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').indexOf(q) !== -1;
+    });
+    $('lista').classList.toggle('tarjetitas', l.length > 0);
+    $('lista').innerHTML = l.length ? l.map(function (x) {
+      var mio = mis.indexOf(x.n) !== -1;
+      return '<div class="mini' + (mio ? ' mio' : '') + '"><div class="ph">' + (x.foto ? '<img loading="lazy" src="' + esc(x.foto) + '" alt="">' : '🐾') + '</div>' +
+        '<span class="num">' + esc(x.n) + '</span><span class="nom">' + esc(x.perro) + '</span></div>';
+    }).join('') : '<p style="text-align:center;color:var(--suave)">' + (listaCache.length ? 'No encontramos ese nombre o número.' : 'El día de la Jack Fest, acá vas a ver a los jackitos confirmados para el sorteo, cada uno con su número. Los números se entregan en el parque, a medida que cada uno escanea el QR de la mesa de recepción.') + '</p>';
+  }
+  $('buscar').addEventListener('input', filtrarLista);
+  new MutationObserver(function () { $('lista').querySelectorAll('img:not([data-r])').forEach(function (i) { i.dataset.r = '1'; respaldo(i); }); }).observe($('lista'), { childList: true });
+})();
+</script>
+</body>
+</html>
