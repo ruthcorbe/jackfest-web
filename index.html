@@ -289,6 +289,7 @@
   .tarjeta-suave { background: var(--papel); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
   .wa-grande { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .wa-grande a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; background: #1F8A4C; color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; }
+  .mudanza { position: sticky; top: 0; z-index: 50; display: block; background: var(--naranja); color: var(--tinta); padding: 12px 16px; font-weight: 700; font-size: 15px; text-align: center; text-decoration: none; line-height: 1.35; }
 </style>
 </head>
 <body>
@@ -672,6 +673,48 @@
   }
   function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } }
   function leer(k, def) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
+  /* ---------------- Mudanza de dirección ----------------
+     Lo que el celular recuerda (responsable, compañeros anotados, números) queda atado a cada
+     dirección. Al pasar a la web definitiva, viaja en el enlace (#m=...) y se guarda allá. */
+  function datosMudanza() {
+    var o = { r: leer('jf_responsable', null), p: leer('jf_pre', []), m: leer('jf_mis', []) };
+    if (!o.r && !o.p.length && !o.m.length) return '';
+    try { return '#m=' + btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch (e) { return ''; }
+  }
+  function recibirMudanza() {
+    if (location.hash.indexOf('#m=') !== 0) return;
+    try {
+      var t = location.hash.slice(3).replace(/-/g, '+').replace(/_/g, '/');
+      var o = JSON.parse(decodeURIComponent(escape(atob(t))));
+      if (o.r && !leer('jf_responsable', null)) guardar('jf_responsable', o.r);
+      var pre = leer('jf_pre', []);
+      (o.p || []).forEach(function (x) { if (x && x.perro && !pre.some(function (y) { return y.perro === x.perro; })) pre.push(x); });
+      guardar('jf_pre', pre);
+      var mis = leer('jf_mis', []);
+      (o.m || []).forEach(function (x) { if (x && x.n && !mis.some(function (y) { return y.n === x.n; })) mis.push(x); });
+      guardar('jf_mis', mis);
+    } catch (e) { }
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { }
+  }
+  /** Si hay dirección definitiva y esta no lo es: la web vieja redirige sola; la app de Google muestra un aviso */
+  function mudanza() {
+    var web = String((D.evento && D.evento.web) || '').replace(/\/+$/, '');
+    if (!/^https:\/\//.test(web)) return false;
+    var host; try { host = new URL(web).hostname; } catch (e) { return false; }
+    if (location.hostname === host) return false;
+    var q = [];
+    if (B.vista && B.vista !== 'inicio') q.push('p=' + encodeURIComponent(B.vista));
+    if (CLAVE) q.push('k=' + encodeURIComponent(CLAVE));
+    var url = web + '/' + (q.length ? '?' + q.join('&') : '') + datosMudanza();
+    var enGoogle = /googleusercontent\.com$/.test(location.hostname);
+    if (!enGoogle) { location.replace(url); return true; }
+    var a = document.createElement('a');
+    a.href = url; a.target = '_top'; a.className = 'mudanza';
+    a.innerHTML = 'La Jack Fest se mudó a <b>' + esc(host) + '</b>. Tocá acá para seguir allá con tus compañeros anotados →';
+    document.body.insertBefore(a, document.body.firstChild);
+    return false;
+  }
+
   function respaldo(img) {
     img.addEventListener('error', function () {
       var m = img.src.match(/thumbnail\?id=([-\w]+)&sz=w(\d+)/);
@@ -801,8 +844,10 @@
   });
 
   /* ---------------- Carga inicial ---------------- */
+  recibirMudanza();
   run('getDatosPublicos', CLAVE).then(function (d) {
     D = d;
+    if (mudanza()) return;
     offset = d.inscripcion.ahora - Date.now();
     pintarInicio();
     $('cargador').hidden = true;
