@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jack Fest 2026 · Sponsors</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* VOICE: cálida, de club de barrio, directa con empresas
+   IDEA: el carnet / chapita naranja del club, como una app de bolsillo
+   PICTURE: fotos reales de cada edición, capturas de la app, croquis del parque
+   COLOUR and TYPE: naranja del logo, blanco crema, marrón tinta; Baloo 2 + Nunito
+   LAYOUT: pantallas a pantalla completa con barra de navegación abajo, sin scroll largo */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8f1,#1d1612);--card:light-dark(#ffffff,#2a201b);--ink:light-dark(#2b211c,#f6ece4);
+--soft:light-dark(#7a6a60,#bba99c);--or:#f26e22;--or2:light-dark(#ffe3d1,#4a2a18);--line:light-dark(#f0e2d6,#3a2c25)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;position:relative;background:var(--bg)}
+@media(min-width:600px){body{background:light-dark(#f3e4d6,#120d0a)}.app{box-shadow:0 0 60px rgba(0,0,0,.12)}}
+.screens{flex:1;position:relative;overflow:hidden}
+.screen{position:absolute;inset:0;overflow-y:auto;padding:18px 18px 24px;display:none;flex-direction:column;gap:14px}
+.screen>*{flex-shrink:0}
+.screen.on{display:flex;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.screen.on{animation:none}}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 4px 8px;font-size:12.5px;font-weight:800;color:var(--soft);min-height:58px}
+nav button svg{width:24px;height:24px}
+nav button.on{color:var(--or)}
+.big{background:var(--or);color:#fff;border-radius:16px;padding:14px 18px;font-weight:800;font-size:17px;min-height:50px;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;box-shadow:0 6px 0 #c4520f}
+.big:active{transform:translateY(3px);box-shadow:0 3px 0 #c4520f}
+.ghost{background:var(--or2);color:light-dark(#9a400b,#ffc9a6);border-radius:14px;padding:12px 16px;font-weight:800;min-height:46px}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 2px 0 var(--line)}
+.soft{color:var(--soft);font-size:14px}
+/* inicio */
+.hero{background:var(--or);color:#fff;border-radius:26px;padding:20px 18px 18px;position:relative;overflow:hidden}
+.hero img{width:112px;height:112px;float:right;margin:-4px -4px 6px 10px;border-radius:50%;box-shadow:0 0 0 5px #fff}
+.hero h1{font-size:44px}
+.hero p{margin:6px 0 0;font-weight:600}
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;clear:both;padding-top:12px}
+.count div{background:rgba(255,255,255,.18);border-radius:14px;text-align:center;padding:8px 0 6px}
+.count b{display:block;font:800 30px/1 "Baloo 2",Nunito,sans-serif,sans-serif;font-variant-numeric:tabular-nums}
+.count span{font-size:12px;font-weight:700}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.step{background:var(--card);border-radius:16px;padding:10px 4px;text-align:center;border:2px solid transparent;min-height:84px}
+.step b{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;background:var(--or);color:#fff;font:800 19px "Baloo 2",Nunito,sans-serif}
+.step small{display:block;font-weight:800;font-size:12.5px;line-height:1.15}
+.step.on{border-color:var(--or)}
+.stepview{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center}
+.stepview img{width:120px;height:120px;object-fit:cover;border-radius:14px}
+.stepview h3{font-size:22px}
+.stepview .t{color:var(--or);font-weight:800}
+.mapbtn{position:relative;border-radius:20px;overflow:hidden;display:block;width:100%;aspect-ratio:2/1}
+.mapbtn img{width:100%;height:100%;object-fit:cover;object-position:55% 78%}
+.mapbtn span{position:absolute;left:10px;bottom:10px;background:#fff;color:#2b211c;border-radius:12px;padding:7px 12px;font-weight:800;font-size:14px}
+/* ediciones */
+.years{display:flex;gap:8px}
+.years button{flex:1;padding:10px 0;border-radius:14px;background:var(--card);font:800 19px "Baloo 2",Nunito,sans-serif;min-height:46px}
+.years button.on{background:var(--or);color:#fff}
+.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;display:block;background:var(--line)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.thumbs button{flex:none;width:86px;height:86px;border-radius:14px;overflow:hidden;scroll-snap-align:start;border:3px solid transparent}
+.thumbs button.on{border-color:var(--or)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.ed h2{font-size:30px}
+.when{margin:12px 0 2px;color:var(--or);font-weight:800;font-size:14px}
+.cap{position:absolute;left:10px;bottom:10px;background:rgba(43,33,28,.82);color:#fff;border-radius:10px;padding:5px 10px;font-weight:700;font-size:13px}
+/* sorteo */
+.how{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:h}
+.how li{background:var(--card);border-radius:16px;padding:12px 14px 12px 58px;position:relative;font-size:15px;counter-increment:h}
+.how li::before{content:counter(h);position:absolute;left:14px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--or);color:#fff;display:grid;place-items:center;font:800 18px "Baloo 2",Nunito,sans-serif}
+.how b{display:block;font-size:16px}
+.note{margin:0;background:var(--or2);border-radius:14px;padding:12px 14px;font-weight:700;font-size:14.5px}
+.caps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.caps figure{flex:none;width:150px;margin:0;scroll-snap-align:start}
+.caps img{width:150px;height:260px;object-fit:cover;object-position:top;border-radius:18px}
+.caps figcaption{font-size:13px;font-weight:700;margin-top:4px;line-height:1.25}
+.prizes{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+.prizes figure{flex:none;width:130px;margin:0;scroll-snap-align:start}
+.prizes img{width:130px;height:110px;object-fit:cover;border-radius:14px;background:#fff}
+.prizes figcaption{font-size:13px;font-weight:700;line-height:1.25;margin-top:4px}
+.prizes figcaption small{display:block;color:var(--soft);font-weight:600;font-size:12.5px;margin-top:2px}
+/* sumate */
+.flip{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fc{perspective:800px;min-height:178px}
+.fc:last-child:nth-child(odd){grid-column:1/-1;min-height:110px}
+.fc:last-child:nth-child(odd)>button{min-height:110px}
+.fc>button{position:relative;width:100%;height:100%;min-height:178px;transform-style:preserve-3d;transition:transform .5s;text-align:left}
+.fc.on>button{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;padding:14px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.front{background:var(--card)}
+.front h3{font-size:21px}
+.front small{color:var(--or);font-weight:800}
+.back{background:var(--or);color:#fff;transform:rotateY(180deg);font-weight:700;font-size:13.5px;line-height:1.32}
+.gets{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.gets li{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start;font-weight:600}
+.gets li::before{content:"";width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--or) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.logos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.logos img{width:100%;aspect-ratio:1;object-fit:contain;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+/* visor ampliable */
+.viewer{position:fixed;inset:0;background:rgba(15,10,8,.94);z-index:9;display:none;touch-action:none}
+.viewer.on{display:block}
+.viewer img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;max-width:none}
+.vbar{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:10px}
+.vbar button,.vclose{width:52px;height:52px;border-radius:50%;background:#fff;color:#2b211c;font:800 26px/1 Nunito;display:grid;place-items:center}
+.vclose{position:absolute;top:14px;right:14px}
+.vhint{position:absolute;top:22px;left:16px;color:#fff;font-size:13.5px;font-weight:700;opacity:.8;right:80px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="screens">
+
+<section class="screen on" id="s-inicio" aria-label="Inicio">
+  <div class="hero">
+    <img src="img/logo.png" alt="Logo del Jack Russell Terrier Club Tucumán">
+    <h1>Jack Fest 2026</h1>
+    <p>5ª edición · Domingo 6 de diciembre, 10:00 h<br>Parque 9 de Julio, detrás de la Casa del Obispo Colombres</p>
+    <div class="count" id="count" aria-live="polite">
+      <div><b id="cd-d">0</b><span>días</span></div><div><b id="cd-h">0</b><span>horas</span></div>
+      <div><b id="cd-m">0</b><span>min</span></div><div><b id="cd-s">0</b><span>seg</span></div>
+    </div>
+  </div>
+  <div>
+    <h2 style="font-size:24px">Así es la mañana</h2>
+    <p class="soft" style="margin:2px 0 8px">Tocá cada momento. Horarios aproximados.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+  <div class="card stepview" id="stepview"></div>
+  <button class="mapbtn" id="openMap" aria-label="Ver croquis ampliado"><img src="img/croquis.jpg" alt="Croquis del lugar del evento"><span>Ver croquis del lugar</span></button>
+  <button class="big" data-go="ediciones">Conocé las ediciones anteriores</button>
+</section>
+
+<section class="screen" id="s-ediciones" aria-label="Ediciones anteriores">
+  <div><h2 style="font-size:30px">Cuatro ediciones juntos</h2><p class="soft" style="margin:4px 0 0">Elegí un año.</p></div>
+  <div class="years" id="years"></div>
+  <div class="ed" id="ed"></div>
+  <button class="big" data-go="sorteo">Mirá cómo es el sorteo</button>
+</section>
+
+<section class="screen" id="s-sorteo" aria-label="El sorteo">
+  <div><h2 style="font-size:30px">Así funciona el sorteo</h2>
+  <p class="soft" style="margin:4px 0 0">Todo se organiza desde la app del evento, en el celular de cada familia.</p></div>
+  <ol class="how">
+    <li><b>Antes del evento</b>Las familias anotan a su compañero desde la web. Se anota cada perro por separado, así que una familia puede inscribir a más de uno.</li>
+    <li><b>Al llegar</b>Escanean el QR de la mesa de recepción, confirman que su Jack vino y cada uno recibe su número.</li>
+    <li><b>El sorteo</b>Se hace con un bolillero real. El número que sale y el premio, con el nombre de la empresa que lo dona, aparecen en la pantalla.</li>
+    <li><b>Desde el celular</b>Cada familia puede consultar en la app qué número le tocó y ver la lista de premios.</li>
+  </ol>
+  <div><h3 style="font-size:21px;margin-bottom:8px">La app del evento</h3>
+  <div class="caps" id="caps"></div></div>
+  <div><h3 style="font-size:21px;margin-bottom:8px">Premios confirmados para 2026</h3><div class="prizes" id="prizes"></div></div>
+  <button class="big" data-go="sumate">Quiero sumar mi empresa</button>
+</section>
+
+<section class="screen" id="s-sumate" aria-label="Sumate">
+  <div><h2 style="font-size:30px">Formas de acompañarnos</h2><p class="soft" style="margin:4px 0 0">Hay distintas formas de participar y se pueden combinar. Tocá cada tarjeta para ver cómo funciona.</p></div>
+  <div class="flip" id="flip"></div>
+  <div class="card">
+    <h3 style="font-size:22px;margin-bottom:10px">Qué recibe tu empresa</h3>
+    <ul class="gets">
+      <li>Mención en el momento de la entrega del premio</li>
+      <li>Tu logo, tus redes y tus premios en la web del evento, que usan todas las familias para inscribirse y seguir el sorteo</li>
+      <li>Opción de estar presente en el evento difundiendo tu marca</li>
+      <li>Foto con la familia ganadora para tus redes</li>
+      <li>Publicación de agradecimiento en las redes del club</li>
+    </ul>
+  </div>
+  <div><h3 style="font-size:21px;margin-bottom:8px">Ya nos acompañan</h3><div class="logos" id="logos"></div></div>
+  <p style="margin:0;font-weight:800;text-align:center">Escribinos por WhatsApp</p>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <a class="big" href="https://wa.me/5493815703940?text=Hola%20Ruth!%20Vi%20la%20presentaci%C3%B3n%20de%20la%20Jack%20Fest%202026%20y%20quiero%20sumar%20mi%20empresa." target="_blank" rel="noopener">Ruth</a>
+    <a class="big" href="https://wa.me/5491169237915?text=Hola%20Marian!%20Vi%20la%20presentaci%C3%B3n%20de%20la%20Jack%20Fest%202026%20y%20quiero%20sumar%20mi%20empresa." target="_blank" rel="noopener">Marian</a>
+  </div>
+  <p class="soft" style="text-align:center;margin:0">Jack Russell Terrier Club Tucumán</p>
+</section>
+
+</div>
+<nav id="nav">
+  <button data-go="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg>Inicio</button>
+  <button data-go="ediciones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Ediciones</button>
+  <button data-go="sorteo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><circle cx="9.5" cy="10" r="1.6"/><circle cx="14.5" cy="13.5" r="1.6"/><circle cx="10" cy="15" r="1.2"/></svg>Sorteo</button>
+  <button data-go="sumate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>Sumate</button>
+</nav>
+</div>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <img id="vimg" alt="">
+  <p class="vhint">Pellizcá o usá los botones para ampliar. Arrastrá para moverte.</p>
+  <button class="vclose" id="vclose" aria-label="Cerrar">×</button>
+  <div class="vbar"><button id="vminus" aria-label="Alejar">−</button><button id="vfit" aria-label="Ajustar" style="font-size:15px">1:1</button><button id="vplus" aria-label="Acercar">+</button></div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* navegación */
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+  $('#s-'+id).scrollTop=0;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+
+/* cuenta regresiva */
+const T=new Date('2026-12-06T10:00:00-03:00').getTime();
+function tick(){
+  let d=Math.max(0,T-Date.now());
+  if(d===0){$('#count').innerHTML='<div style="grid-column:1/-1;padding:12px"><b style="font-size:26px">¡Hoy es la Jack Fest!</b></div>';return}
+  const v=[864e5,36e5,6e4,1e3].map(u=>{const n=Math.floor(d/u);d-=n*u;return n});
+  ['d','h','m','s'].forEach((k,i)=>$('#cd-'+k).textContent=k==='d'?v[i]:String(v[i]).padStart(2,'0'));
+}
+tick();const timer=setInterval(tick,1000);
+
+/* momentos */
+const STEPS=[
+ {t:'10:00',n:'Registro con QR',d:'Al llegar, cada familia escanea el QR de la mesa de recepción y cada Jack recibe su número para el sorteo. Una familia puede anotar a más de uno.',img:'img/cartel.jpg'},
+ {t:'10:30',n:'Juegos',d:'Circuito con conos, aros y vallas para los perros, rincón de selfies y charla entre familias.',img:'img/juegos.jpg'},
+ {t:'11:30',n:'Foto grupal',d:'Todos los Jack juntos para la foto del año.',img:'img/2024.jpg'},
+ {t:'12:00',n:'Sorteo',d:'Con bolillero real: se cantan los números, el ganador aparece en la pantalla y cada uno puede consultar en la app qué número le tocó.',img:'img/sorteo.jpg'}];
+let cur=0;
+function steps(){
+  $('#steps').innerHTML=STEPS.map((s,i)=>`<button class="step${i===cur?' on':''}" data-i="${i}"><b>${i+1}</b><small>${esc(s.n)}</small></button>`).join('');
+  const s=STEPS[cur];
+  $('#stepview').innerHTML=`<img src="${s.img}" alt=""><div><span class="t">${s.t} h</span><h3>${esc(s.n)}</h3><p class="soft" style="margin:4px 0 0">${esc(s.d)}</p></div>`;
+}
+$('#steps').addEventListener('click',e=>{const b=e.target.closest('.step');if(b){cur=+b.dataset.i;steps()}});
+steps();
+
+/* ediciones */
+const YEARS={
+ 2022:{f:'28 de agosto de 2022 · Parque Guillermina',h:'Así empezó todo',p:'La primera Jack Fest: un grupo de familias se juntó con sus Jack Russell en el Parque Guillermina. Fue una mañana sencilla, sin premios ni programa, y de ahí salió la idea de repetirla todos los años.',ph:[['2022','La primera foto grupal'],['2022-d','Familias y perros en el parque'],['2022-c','Los chicos y los Jack'],['2022-b','Primeros encuentros']]},
+ 2023:{f:'21 de mayo de 2023 · Parque 9 de Julio',h:'Huellas y firmas',p:'Nos mudamos al Parque 9 de Julio y el grupo creció. Estrenamos la casita para las selfies, que desde entonces es un clásico, y cada perro dejó su huella en un cuadro que guarda el club.',ph:[['2023','Foto grupal 2023'],['2023-b','La mesa de recepción'],['2023-selfie','Selfies'],['2023-firmas','El cuadro de huellas y firmas']]},
+ 2024:{f:'19 de mayo de 2024 · Parque 9 de Julio',h:'Quince empresas con nosotros',p:'El grupo creció y quince empresas donaron premios. Les agradecimos con un cuadro con sus logos y QR. Este año quedarán en nuestra web, para que puedan seguirlos y contactarlos.',ph:[['2024','Foto grupal 2024'],['2024-selfies','Selfies'],['2024-selfies2','Selfies'],['2024-juegos','Circuito de juegos'],['2024-regalos','Premios donados por los sponsors'],['2024-mesa','La mesa de premios'],['2024-sponsors','Cuadro de agradecimiento a los sponsors'],['2024-b','Juego con pelota']]},
+ 2025:{f:'5 de octubre de 2025 · Parque 9 de Julio',h:'Seguimos creciendo',p:'Se sumaron nuevos participantes con sus familias y más sponsors nos acompañaron. Otra vez hubo juegos, selfies y premios para muchas familias.',ph:[['2025','Foto grupal 2025'],['casita1','Selfies'],['casita2','Selfies'],['juegos','Circuito de juegos'],['sorteo','El sorteo'],['premio-casacampo','Premio de Clínica Casa Campo'],['premio-eukanuba','Premio entregado en el sorteo'],['cartel','Cartel de bienvenida']]}};
+let yr=2025,ph=0;
+function years(){
+  $('#years').innerHTML=Object.keys(YEARS).map(y=>`<button class="${+y===yr?'on':''}" data-y="${y}">${y}</button>`).join('');
+  const Y=YEARS[yr];
+  const [pf,pc]=Y.ph[ph];
+  $('#ed').innerHTML=`<button style="width:100%;padding:0;position:relative" data-zoom="img/${pf}.jpg" aria-label="Ampliar foto"><img class="photo" src="img/${pf}.jpg" alt="${esc(pc)}"><span class="cap">${esc(pc)}</span></button>`+
+   `<div class="thumbs" style="margin-top:10px">${Y.ph.map(([f],i)=>`<button class="${i===ph?'on':''}" data-p="${i}" aria-label="Foto ${i+1}"><img src="img/${f}.jpg" alt=""></button>`).join('')}</div>`+
+   `<p class="when">${esc(Y.f)}</p><h2>${esc(Y.h)}</h2><p class="soft" style="margin:4px 0 0">${esc(Y.p)}</p>`;
+}
+$('#years').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){yr=+b.dataset.y;ph=0;years()}});
+$('#ed').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){ph=+b.dataset.p;years()}});
+years();
+
+/* sorteo */
+const CAPS=[['cap-inicio','Portada con la cuenta regresiva'],['cap-inscripcion','Inscripción de cada perro'],['cap-participantes','Participantes del sorteo, cada uno con su número'],['cap-premios','Premios y quién los aporta']];
+$('#caps').innerHTML=CAPS.map(([f,n])=>`<figure><button style="padding:0" data-zoom="img/${f}.jpg" aria-label="Ampliar ${esc(n)}"><img src="img/${f}.jpg" alt="${esc(n)}"></button><figcaption>${esc(n)}</figcaption></figure>`).join('');
+const PRIZES=[['p-bolsa','Regalo sorpresa','Dr. Novillo · 3 unidades'],['p-bano','Servicio de baño','Bandidos'],['p-viandas','2 viandas (carne y pollo)','Brangus · 3 unidades'],['p-brangupark','Fin de semana en Brangus Park','Brangus'],['p-budin','Carrot cake para la familia',"Charlie's Bakery"],['p-voucher','Voucher de descuento','Tienda MAF'],['p-bolsa','Regalo sorpresa','Pets Dreams · 2 unidades'],['p-voucher','Voucher 10% de descuento','Mamina · 2 unidades'],['p-portaretrato','Portarretratos Huesito y Huellita','Jackitos · 2 unidades'],['p-medallitas','Vouchers para medallitas de identificación','Mostacho 3D Prints · 3 unidades']];
+$('#prizes').innerHTML=PRIZES.map(([f,n,w])=>`<figure><button style="padding:0" data-zoom="img/${f}.jpg" aria-label="Ampliar ${esc(n)}"><img src="img/${f}.jpg" alt=""></button><figcaption>${esc(n)}<small>${esc(w)}</small></figcaption></figure>`).join('');
+
+/* sumate */
+const WAYS=[
+ ['Premio para el sorteo','Un producto, un kit o un servicio. Aparece en la pantalla con el nombre de tu empresa cuando sale el número ganador.'],
+ ['Regalitos para todos','Muestras, snacks o folletos que reciben todos los perros que vienen al evento.'],
+ ['Vouchers o descuentos','Un baño, una consulta o un porcentaje de descuento. La familia te visita para usarlo.'],
+ ['Stand con tu marca','Un espacio en el evento para mostrar tus productos y conocer a las familias.'],
+ ['Otro aporte','¿Tenés otra idea? Escribinos y la armamos juntos.']];
+$('#flip').innerHTML=WAYS.map(([h,b],i)=>`<div class="fc"><button aria-label="${esc(h)}"><div class="face front"><h3>${esc(h)}</h3><small>Ver cómo funciona</small></div><div class="face back">${esc(b)}</div></button></div>`).join('');
+$('#flip').addEventListener('click',e=>{const c=e.target.closest('.fc');if(c)c.classList.toggle('on')});
+const LOGOS=['jackitos','brangus','casacampo','bandidos','charlies','drnovillo','clubdelcan','chuwana','petsdreams','mamina','maf','lossauces','lacabana','arcadenoe','mostacho'];
+$('#logos').innerHTML=LOGOS.map(l=>`<img src="img/s-${l}.${l==='jackitos'?'png':'jpg'}" alt="Logo ${l}">`).join('');
+
+
+
+/* visor con zoom */
+const V=$('#viewer'),VI=$('#vimg');let sc=1,fit=1,tx=0,ty=0;const pts=new Map();let last=null;
+function apply(){VI.style.transform=`translate(${tx}px,${ty}px) scale(${sc})`}
+function fitIt(){const W=innerWidth,H=innerHeight;fit=Math.min(W/VI.naturalWidth,H/VI.naturalHeight);sc=fit;tx=(W-VI.naturalWidth*sc)/2;ty=(H-VI.naturalHeight*sc)/2;apply()}
+function zoomAt(f,cx,cy){const n=Math.min(Math.max(sc*f,fit),fit*6);tx=cx-(cx-tx)*n/sc;ty=cy-(cy-ty)*n/sc;sc=n;apply()}
+function openV(src){VI.onload=fitIt;VI.src=src;V.classList.add('on');if(VI.complete&&VI.naturalWidth)fitIt()}
+document.addEventListener('click',e=>{const z=e.target.closest('[data-zoom]');if(z)openV(z.dataset.zoom)});
+$('#openMap').addEventListener('click',()=>openV('img/croquis.jpg'));
+$('#vclose').addEventListener('click',()=>V.classList.remove('on'));
+$('#vplus').addEventListener('click',()=>zoomAt(1.5,innerWidth/2,innerHeight/2));
+$('#vminus').addEventListener('click',()=>zoomAt(1/1.5,innerWidth/2,innerHeight/2));
+$('#vfit').addEventListener('click',fitIt);
+V.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+VI.addEventListener('pointerdown',e=>{VI.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);last=null});
+VI.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return;const p=pts.get(e.pointerId);
+  if(pts.size===1){tx+=e.clientX-p[0];ty+=e.clientY-p[1];apply()}
+  pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){const[a,b]=[...pts.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(last)zoomAt(d/last,(a[0]+b[0])/2,(a[1]+b[1])/2);last=d}
+});
+['pointerup','pointercancel'].forEach(t=>VI.addEventListener(t,e=>{pts.delete(e.pointerId);last=null}));
+VI.addEventListener('dblclick',e=>zoomAt(2,e.clientX,e.clientY));
+addEventListener('keydown',e=>{if(e.key==='Escape')V.classList.remove('on')});
+addEventListener('resize',()=>{if(V.classList.contains('on'))fitIt()});
+}
+</script>
+</body>
+</html>
