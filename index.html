@@ -290,6 +290,34 @@
   .wa-grande { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .wa-grande a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; border-radius: 999px; background: #1F8A4C; color: #fff; font-weight: 800; font-size: 16px; text-decoration: none; }
   .mudanza { position: sticky; top: 0; z-index: 50; display: block; background: var(--naranja); color: var(--tinta); padding: 12px 16px; font-weight: 700; font-size: 15px; text-align: center; text-decoration: none; line-height: 1.35; }
+  /* Sponsors: tarjetas de a dos y ficha */
+  .spt-grilla { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (min-width: 700px) { .spt-grilla { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); } }
+  .spt { display: flex; flex-direction: column; background: var(--papel); border: none; border-radius: 18px; padding: 8px 8px 10px; text-align: center; cursor: pointer; color: var(--tinta); font: inherit; transition: transform .15s; }
+  .spt:active { transform: scale(.98); }
+  @media (prefers-reduced-motion: reduce) { .spt { transition: none; } }
+  .spt-logo { aspect-ratio: 4 / 3; border-radius: 12px; background: var(--crema); display: grid; place-items: center; padding: 10px; overflow: hidden; font-family: var(--titulo); font-weight: 800; font-size: 16px; }
+  .spt-logo { position: relative; }
+  .spt-logo img { position: absolute; inset: 10px; width: calc(100% - 20px); height: calc(100% - 20px); object-fit: contain; mix-blend-mode: multiply; }
+  .spt-nom { font: 800 15px/1.15 var(--titulo); margin-top: 8px; }
+  .spt-desc { font-size: 12.5px; color: var(--suave); margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+  .spt-pie { margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+  .spt-chip { font-size: 12px; font-weight: 800; background: #FFF1E3; color: var(--naranja-osc); border-radius: 999px; padding: 3px 9px; }
+  .spt-ics { display: flex; gap: 4px; }
+  .spt-ics svg { width: 16px; height: 16px; }
+  .spt-velo { position: fixed; inset: 0; background: rgba(43,26,16,.45); display: none; align-items: flex-end; justify-content: center; z-index: 60; }
+  .spt-velo.on { display: flex; }
+  .spt-ficha { background: var(--crema); width: 100%; max-width: 520px; border-radius: 24px 24px 0 0; padding: 18px 18px 26px; display: flex; flex-direction: column; gap: 12px; max-height: 88vh; overflow: auto; }
+  .spt-ficha .spt-logo { aspect-ratio: auto; height: 150px; background: var(--papel); }
+
+  .spt-ficha h2 { font-size: 24px; margin: 0; }
+  .spt-ficha .spt-d { color: var(--suave); margin: -6px 0 0; }
+  .spt-sec { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px; color: var(--suave); }
+  .spt-premio { background: var(--papel); border-radius: 14px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; font-weight: 700; }
+  .spt-premio span { margin-left: auto; font: 800 14px var(--titulo); color: var(--naranja-osc); }
+  .spt-redes { display: flex; gap: 8px; flex-wrap: wrap; }
+  .spt-redes a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--papel); border: 2px solid var(--kraft-claro); font-weight: 800; text-decoration: none; color: var(--tinta); }
+  .spt-cerrar { align-self: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: var(--tinta); color: var(--crema); font-weight: 800; border: none; cursor: pointer; font: inherit; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -369,7 +397,7 @@
   <section class="bloque" id="bloqueSponsors">
     <h2 class="titulo-serif">En esta edición, <em>ellos nos acompañan</em></h2>
     <div class="logos" id="logos"></div>
-    <button class="btn-sutil" type="button" data-ir="sponsors">Conocelos y mirá los premios →</button>
+    <button class="btn-sutil" type="button" data-ir="sponsors">Mirá los premios →</button>
   </section>
 
   <section class="bloque" id="bloqueFotosDia" hidden>
@@ -544,7 +572,8 @@
   <div class="bloque" style="padding-top:8px">
     <h1 style="font-size:32px">Ellos nos acompañan</h1>
     <p style="margin:0">Empresas y emprendimientos que hacen posible Jack Fest. ¡Gracias!</p>
-    <div class="sp-grilla" id="spGrilla"></div>
+    <div class="spt-grilla" id="spGrilla"></div>
+    <div class="spt-velo" id="spVelo" role="dialog" aria-modal="true" aria-labelledby="spFNom"><div class="spt-ficha" id="spFicha"></div></div>
   </div>
   <div class="bloque" id="bloqueParaTodos" hidden>
     <h2 style="font-size:28px">Para todos los que vengan</h2>
@@ -1032,18 +1061,38 @@
   function pintarSponsors() {
     if (pintadoSp || !D) return;
     pintadoSp = true;
-    $('spGrilla').innerHTML = D.sponsors.length ? D.sponsors.map(function (s) {
-      var destino = s.web || s.instagram || s.facebook || s.otra;
-      var logo = s.logo ? '<img loading="lazy" src="' + esc(s.logo) + '" alt="' + esc(s.nombre) + '">' : esc(s.nombre);
-      var redes = [['web', s.web, 'Sitio web'], ['ig', s.instagram, 'Instagram'], ['fb', s.facebook, 'Facebook'], ['otra', s.otra, 'Otra red']].filter(function (x) { return x[1]; })
-        .map(function (x) { return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener" aria-label="' + x[2] + ' de ' + esc(s.nombre) + '">' + ic[x[0]] + '</a>'; }).join('');
-      return '<div class="sp-card">' + (destino ? '<a class="sp-logo" href="' + esc(destino) + '" target="_blank" rel="noopener">' + logo + '</a>' : '<div class="sp-logo">' + logo + '</div>') +
-        '<h3>' + esc(s.nombre) + '</h3>' + (s.descripcion ? '<p>' + esc(s.descripcion) + '</p>' : '') +
-        (s.premios.length ? '<div class="sp-premios">' + s.premios.map(function (p) { return '<span>🎟️ Sorteo: ' + esc(p.nombre) + (p.cantidad > 1 ? ' ×' + p.cantidad : '') + '</span>'; }).join('') + '</div>' : '') +
-        ((s.aportes || []).length ? '<div class="aportes">' + s.aportes.map(function (a) { return '<div class="aporte"><b>' + EMO[a.tipo] + ' ' + esc(a.titulo) + '</b>' + esc(a.texto) + '</div>'; }).join('') + '</div>' : '') +
-        (redes ? '<div class="redes">' + redes + '</div>' : '') + '</div>';
+    $('spGrilla').innerHTML = D.sponsors.length ? D.sponsors.map(function (s, i) {
+      var t = s.premios.reduce(function (a, x) { return a + (Number(x.cantidad) || 1); }, 0);
+      var ics = [['web', s.web], ['ig', s.instagram], ['fb', s.facebook], ['otra', s.otra]].filter(function (x) { return x[1]; }).map(function (x) { return ic[x[0]]; }).join('');
+      return '<button type="button" class="spt" data-sp="' + i + '" aria-label="' + esc(s.nombre) + ': ver ficha">' +
+        '<div class="spt-logo">' + (s.logo ? '<img loading="lazy" src="' + esc(s.logo) + '" alt="">' : esc(s.nombre)) + '</div>' +
+        '<div class="spt-nom">' + esc(s.nombre) + '</div>' + (s.descripcion ? '<div class="spt-desc">' + esc(s.descripcion) + '</div>' : '') +
+        '<div class="spt-pie">' + (t ? '<span class="spt-chip">🎟️ ' + t + (t === 1 ? ' premio' : ' premios') + '</span>' : '') +
+        ((s.aportes || []).length ? '<span class="spt-chip">' + s.aportes.map(function (a) { return EMO[a.tipo]; }).join(' ') + '</span>' : '') +
+        (ics ? '<span class="spt-ics">' + ics + '</span>' : '') + '</div></button>';
     }).join('') : '<p>Pronto vas a conocer a los sponsors de esta edición.</p>';
     $('spGrilla').querySelectorAll('img').forEach(respaldo);
+    var spPrevio = null;
+    function cerrarSp() { $('spVelo').classList.remove('on'); if (spPrevio) spPrevio.focus(); }
+    $('spGrilla').onclick = function (e) {
+      var b = e.target.closest('[data-sp]'); if (!b) return;
+      spPrevio = b;
+      var s = D.sponsors[Number(b.getAttribute('data-sp'))];
+      var redes = [['web', s.web, 'Sitio web'], ['ig', s.instagram, 'Instagram'], ['fb', s.facebook, 'Facebook'], ['otra', s.otra, 'Otra red']].filter(function (x) { return x[1]; })
+        .map(function (x) { return '<a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + ic[x[0]] + x[2] + '</a>'; }).join('');
+      $('spFicha').innerHTML = '<div class="spt-logo">' + (s.logo ? '<img src="' + esc(s.logo) + '" alt="Logo de ' + esc(s.nombre) + '">' : esc(s.nombre)) + '</div>' +
+        '<h2 id="spFNom">' + esc(s.nombre) + '</h2>' + (s.descripcion ? '<p class="spt-d">' + esc(s.descripcion) + '</p>' : '') +
+        (s.premios.length ? '<span class="spt-sec">Para el sorteo</span>' + s.premios.map(function (x) { return '<div class="spt-premio">🎁 ' + esc(x.nombre) + (x.cantidad > 1 ? '<span>×' + x.cantidad + '</span>' : '') + '</div>'; }).join('') : '') +
+        ((s.aportes || []).length ? '<span class="spt-sec">Para todos los que vengan</span>' + s.aportes.map(function (a) { return '<div class="aporte"><b>' + EMO[a.tipo] + ' ' + esc(a.titulo) + '</b>' + esc(a.texto) + '</div>'; }).join('') : '') +
+        (redes ? '<span class="spt-sec">Seguilos</span><div class="spt-redes">' + redes + '</div>' : '') +
+        '<button type="button" class="spt-cerrar" id="spCerrar">Cerrar</button>';
+      $('spFicha').querySelectorAll('img').forEach(respaldo);
+      $('spVelo').classList.add('on');
+      $('spCerrar').onclick = cerrarSp;
+      $('spCerrar').focus();
+    };
+    $('spVelo').onclick = function (e) { if (e.target === $('spVelo')) cerrarSp(); };
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('spVelo').classList.contains('on')) cerrarSp(); });
 
     var todos = [];
     D.sponsors.forEach(function (s) { (s.aportes || []).forEach(function (a) { if (a.tipo === 'regalo' || a.tipo === 'voucher') todos.push({ a: a, s: s }); }); });
