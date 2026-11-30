@@ -713,6 +713,9 @@
   /* ---------------- Mudanza de dirección ----------------
      Lo que el celular recuerda (responsable, compañeros anotados, números) queda atado a cada
      dirección. Al pasar a la web definitiva, viaja en el enlace (#m=...) y se guarda allá. */
+  // Aviso de respaldo, solo si el servidor todavía no manda los campos de aviso
+  var AVISO_FIJO = {"t": "¡Movimos nuestro encuentro!", "x": "Es finde largo y muchos de nuestros amiguitos y familias ya tenían otros planes.\n\n📅 NUEVA FECHA: DOMINGO 13 DE DICIEMBRE\n🕙 10:00 h\n📍 Parque 9 de Julio\n\nTodo lo demás sigue igual: las mismas ganas, la misma comunidad, muchos regalitos y la misma locura hermosa por nuestros Jack Russell! 🧡"};
+
   function datosMudanza() {
     var o = { r: leer('jf_responsable', null), p: leer('jf_pre', []), m: leer('jf_mis', []) };
     if (!o.r && !o.p.length && !o.m.length) return '';
@@ -885,10 +888,12 @@
   run('getDatosPublicos', CLAVE).then(function (d) {
     D = d;
     if (mudanza()) return;
-    if (D.evento.avisoTitulo || D.evento.avisoTexto) {
-      $('avisoTit').textContent = D.evento.avisoTitulo || '';
-      $('avisoTit').hidden = !D.evento.avisoTitulo;
-      $('avisoTxt').textContent = D.evento.avisoTexto || '';
+    var avT = D.evento.avisoTitulo, avX = D.evento.avisoTexto;
+    if (avT === undefined && AVISO_FIJO) { avT = AVISO_FIJO.t; avX = AVISO_FIJO.x; }
+    if (avT || avX) {
+      $('avisoTit').textContent = avT || '';
+      $('avisoTit').hidden = !avT;
+      $('avisoTxt').textContent = avX || '';
       $('avisoTop').hidden = false;
     }
     offset = d.inscripcion.ahora - Date.now();
