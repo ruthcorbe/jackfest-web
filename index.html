@@ -6,9 +6,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jack Fest 2026 · Tucumán</title>
-<meta name="description" content="La reunión anual de los Jack Russell de Tucumán. Domingo 6 de diciembre, 10:00, Parque 9 de Julio.">
+<meta name="description" content="La reunión anual de los Jack Russell de Tucumán. Domingo 13 de diciembre, 10:00, Parque 9 de Julio.">
 <meta property="og:title" content="Jack Fest 2026 · Tucumán">
-<meta property="og:description" content="Domingo 6 de diciembre, 10:00 h, detrás de la Casa del Obispo Colombres, Parque 9 de Julio. ¡Anotá a tu Jack!">
+<meta property="og:description" content="Domingo 13 de diciembre, 10:00 h, detrás de la Casa del Obispo Colombres, Parque 9 de Julio. ¡Anotá a tu Jack!">
 <meta property="og:image" content="https://jackfest-web.pages.dev/compartir.jpg">
 <meta property="og:url" content="https://jackfest-web.pages.dev/">
 <meta property="og:type" content="website">
@@ -318,6 +318,9 @@
   .spt-redes { display: flex; gap: 8px; flex-wrap: wrap; }
   .spt-redes a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--papel); border: 2px solid var(--kraft-claro); font-weight: 800; text-decoration: none; color: var(--tinta); }
   .spt-cerrar { align-self: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: var(--tinta); color: var(--crema); font-weight: 800; border: none; cursor: pointer; font: inherit; font-weight: 800; }
+  .aviso-top { margin: 4px 14px 14px; background: var(--naranja); color: var(--tinta); border-radius: 22px; padding: 18px 18px 16px; text-align: center; box-shadow: 0 6px 18px rgba(244,122,18,.28); }
+  .aviso-top h2 { font-family: var(--titulo); font-size: 26px; line-height: 1.1; margin: 0 0 8px; }
+  .aviso-top p { margin: 0; font-size: 16px; line-height: 1.5; white-space: pre-line; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -340,6 +343,11 @@
     <button class="marca" type="button" data-ir="inicio"><img class="logo" alt="" src=""><span class="nombre-evento"></span></button>
     <div class="chips"><button class="chip-btn" type="button" data-ir="sponsors">Sponsors</button><button class="chip-btn" type="button" data-ir="lista">Sorteo</button></div>
   </header>
+
+  <section class="aviso-top" id="avisoTop" hidden role="status">
+    <h2 id="avisoTit"></h2>
+    <p id="avisoTxt"></p>
+  </section>
 
   <section class="hero">
     <img class="portada" id="portada" alt="Foto de una edición anterior de Jack Fest" src="">
@@ -877,6 +885,12 @@
   run('getDatosPublicos', CLAVE).then(function (d) {
     D = d;
     if (mudanza()) return;
+    if (D.evento.avisoTitulo || D.evento.avisoTexto) {
+      $('avisoTit').textContent = D.evento.avisoTitulo || '';
+      $('avisoTit').hidden = !D.evento.avisoTitulo;
+      $('avisoTxt').textContent = D.evento.avisoTexto || '';
+      $('avisoTop').hidden = false;
+    }
     offset = d.inscripcion.ahora - Date.now();
     pintarInicio();
     $('cargador').hidden = true;
