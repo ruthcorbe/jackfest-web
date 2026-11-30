@@ -321,6 +321,13 @@
   .aviso-top { margin: 4px 14px 14px; background: var(--naranja); color: var(--tinta); border-radius: 22px; padding: 18px 18px 16px; text-align: center; box-shadow: 0 6px 18px rgba(244,122,18,.28); }
   .aviso-top h2 { font-family: var(--titulo); font-size: 26px; line-height: 1.1; margin: 0 0 8px; }
   .aviso-top p { margin: 0; font-size: 16px; line-height: 1.5; white-space: pre-line; font-weight: 600; }
+  .conf-tarjeta { background: var(--papel); border-radius: 22px; padding: 20px 18px; display: flex; flex-direction: column; gap: 14px; text-align: center; }
+  .conf-tarjeta h1 { font-size: 30px; margin: 0; }
+  .conf-dato { background: var(--crema); border-radius: 14px; padding: 12px; font-weight: 700; }
+  .conf-btns { display: flex; flex-direction: column; gap: 10px; }
+  .conf-si { min-height: 56px; border-radius: 999px; border: none; background: var(--naranja); color: var(--tinta); font: 800 18px var(--titulo); cursor: pointer; }
+  .conf-no { min-height: 48px; border-radius: 999px; border: 2px solid var(--kraft); background: transparent; color: var(--tinta); font-weight: 800; font-size: 16px; cursor: pointer; }
+  .conf-resp { font-weight: 800; color: var(--naranja-osc); }
 </style>
 </head>
 <body>
@@ -329,7 +336,7 @@
   (function () {
     var q = new URLSearchParams(location.search);
     var v = (q.get('p') || location.pathname.replace(/^\/|\/$/g, '') || '').toLowerCase();
-    var ok = ['lista', 'pre', 'sponsors', 'premios', 'fotos', 'sumate'];
+    var ok = ['lista', 'pre', 'sponsors', 'premios', 'fotos', 'sumate', 'confirmar'];
     document.body.dataset.vista = ok.indexOf(v) !== -1 ? v : 'inicio';
     document.body.dataset.clave = (q.get('k') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 20);
   })();
@@ -601,6 +608,17 @@
   </footer>
 </div>
 
+<!-- ============ CONFIRMAR NUEVA FECHA ============ -->
+<div class="pagina" id="vConfirmar" hidden>
+  <header class="barra">
+    <button class="marca" type="button" data-ir="inicio"><img class="logo" alt="" src=""><span class="nombre-evento"></span></button>
+    <div class="chips"><button class="chip-btn" type="button" data-ir="inicio">Inicio</button></div>
+  </header>
+  <div class="bloque" style="padding-top:8px" id="confCaja" aria-live="polite">
+    <p>Cargando…</p>
+  </div>
+</div>
+
 <!-- ============ SUMATE COMO SPONSOR ============ -->
 <div class="pagina" id="vSumate" hidden>
   <header class="barra">
@@ -844,6 +862,40 @@
     if (e.target.closest('[data-edzoom]')) abrirVisor(fotoSel, D.galeria.filter(function (f) { return f.anio === anioSel; }));
   };
 
+  /* ---------------- Confirmar nueva fecha ---------------- */
+  function tokenConf() { try { return (new URLSearchParams(location.search).get('c') || '').replace(/[^0-9a-fA-F]/g, '').slice(0, 12); } catch (e) { return ''; } }
+  function listaPerros(ps) { return ps.length < 2 ? (ps[0] || '') : ps.slice(0, -1).join(', ') + ' y ' + ps[ps.length - 1]; }
+  function pintarConfirmar() {
+    var t = tokenConf(), caja = $('confCaja');
+    if (!t) { caja.innerHTML = '<div class="conf-tarjeta"><h1>Link incompleto</h1><p>Abrí el link tal como te llegó por WhatsApp. Si no funciona, escribinos.</p></div>'; return; }
+    run('getConfirmacion', t).then(function (r) {
+      if (!r || !r.ok) { caja.innerHTML = '<div class="conf-tarjeta"><h1>No encontramos tu inscripción</h1><p>Puede que el link esté incompleto. Escribinos por WhatsApp y lo resolvemos.</p></div>'; return; }
+      var perros = esc(listaPerros(r.perros));
+      caja.innerHTML = '<div class="conf-tarjeta"><h1>¡Hola, ' + esc(r.nombre) + '! 🐾</h1>' +
+        '<p>La Jack Fest es el <b>domingo 13 de diciembre</b>. ¿Vienen con ' + perros + '?</p>' +
+        '<div class="conf-dato">📅 Domingo 13 de diciembre · 🕙 10:00 h<br>📍 Parque 9 de Julio, detrás de la Casa del Obispo Colombres</div>' +
+        (r.respuesta ? '<p>Tu respuesta: <span class="conf-resp">' + esc(r.respuesta) + '</span>. Si cambiaste de idea, elegí de nuevo.</p>' : '') +
+        '<div class="conf-btns"><button type="button" class="conf-si" data-conf="SI">¡Sí, vamos el 13!</button><button type="button" class="conf-no" data-conf="NO">Esta vez no podemos</button></div></div>';
+    }).catch(function () { caja.innerHTML = '<div class="conf-tarjeta"><p>No pudimos conectarnos. Volvé a intentar en un momento.</p></div>'; });
+  }
+  $('confCaja').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-conf]'); if (!b) return;
+    var resp = b.getAttribute('data-conf');
+    $('confCaja').querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+    b.textContent = 'Guardando…';
+    run('setConfirmacion', tokenConf(), resp).then(function (r) {
+      if (!r || !r.ok) throw new Error('x');
+      $('confCaja').innerHTML = '<div class="conf-tarjeta">' + (resp === 'SI'
+        ? '<h1>¡Genial! 🧡</h1><p>Los esperamos el <b>domingo 13 de diciembre a las 10:00</b> en el Parque 9 de Julio. Al llegar, escaneen el QR de la mesa de recepción para pedir el número del sorteo.</p>'
+        : '<h1>¡Gracias por avisarnos!</h1><p>Los vamos a extrañar. Si al final pueden venir, abran este mismo link y cambien la respuesta.</p>') +
+        '<button type="button" class="conf-no" data-ir="inicio">Ir a la portada</button></div>';
+    }).catch(function () {
+      $('confCaja').querySelectorAll('button').forEach(function (x) { x.disabled = false; });
+      b.textContent = resp === 'SI' ? '¡Sí, vamos el 13!' : 'Esta vez no podemos';
+      var err = document.createElement('p'); err.textContent = 'No pudimos guardar tu respuesta. Probá de nuevo.'; err.style.color = '#B8460B'; err.style.fontWeight = '700'; $('confCaja').querySelector('.conf-tarjeta').appendChild(err);
+    });
+  });
+
   /* ---------------- Sumate como sponsor ---------------- */
   var FORMAS_SP = [
     ['Premio para el sorteo', 'Lo mencionamos al entregarlo y una familia se lo lleva a casa. Puede ser un producto, un kit o un servicio.'],
@@ -863,7 +915,7 @@
   $('flip').onclick = function (e) { var c = e.target.closest('.fc'); if (c) c.classList.toggle('on'); };
 
   /* ---------------- Navegación ---------------- */
-  var vistas = { inicio: 'vInicio', form: 'vForm', preOk: 'vPreOk', qr: 'vQR', tarjeta: 'vTarjeta', lista: 'vLista', sponsors: 'vSponsors', fotos: 'vFotos', sumate: 'vSumate' };
+  var vistas = { inicio: 'vInicio', form: 'vForm', preOk: 'vPreOk', qr: 'vQR', tarjeta: 'vTarjeta', lista: 'vLista', sponsors: 'vSponsors', fotos: 'vFotos', sumate: 'vSumate', confirmar: 'vConfirmar' };
   function ir(v, ancla) {
     if (v === 'pre') { abrirForm('pre'); return; }
     if (v === 'premios') { v = 'sponsors'; ancla = 'premios'; }
@@ -906,6 +958,7 @@
     else if (B.vista === 'premios') ir('premios');
     else if (B.vista === 'fotos') ir('fotos');
     else if (B.vista === 'sumate') ir('sumate');
+    else if (B.vista === 'confirmar') { ir('confirmar'); pintarConfirmar(); }
     else if (enEvento && CLAVE) ir('qr');
     else ir('inicio');
     pintarInscripcion();
