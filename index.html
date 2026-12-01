@@ -330,6 +330,9 @@
   .conf-si { min-height: 56px; border-radius: 999px; border: none; background: var(--naranja); color: var(--tinta); font: 800 18px var(--titulo); cursor: pointer; }
   .conf-no { min-height: 48px; border-radius: 999px; border: 2px solid var(--kraft); background: transparent; color: var(--tinta); font-weight: 800; font-size: 16px; cursor: pointer; }
   .conf-resp { font-weight: 800; color: var(--naranja-osc); }
+  .reconf { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(217,180,138,.6); display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  .reconf-si { min-height: 46px; border-radius: 999px; border: none; background: var(--naranja); color: var(--tinta); font: 800 16px var(--titulo); cursor: pointer; }
+  .reconf-link { align-self: center; background: none; border: none; color: inherit; text-decoration: underline; font: inherit; font-weight: 700; cursor: pointer; padding: 6px; min-height: 36px; }
 </style>
 </head>
 <body>
@@ -1121,7 +1124,34 @@
     if (!mis.length && !pre.length) { cont.innerHTML = ''; return; }
     cont.innerHTML = '<div class="mis" style="' + (oscuro ? '' : 'background:var(--papel)') + '"><span style="font-size:14px">Desde este celular:</span>' +
       mis.map(function (m) { return '<div class="mis-item">' + bolilla(m.n) + esc(m.perro) + '</div>'; }).join('') +
-      pre.map(function (m) { return '<div class="mis-item"><span style="width:40px;text-align:center">🐾</span>' + esc(m.perro) + ' <span style="font-weight:600;font-size:13px;opacity:.8">(' + (m.invitado ? 'invitado' : 'anotado, sin número todavía') + ')</span></div>'; }).join('') + '</div>';
+      pre.map(function (m) { return '<div class="mis-item"><span style="width:40px;text-align:center">🐾</span>' + esc(m.perro) + ' <span style="font-weight:600;font-size:13px;opacity:.8">(' + (m.invitado ? 'invitado' : 'anotado, sin número todavía') + ')</span></div>'; }).join('') +
+      bloqueReconf() + '</div>';
+  }
+  /* Reconfirmar la nueva fecha desde el celular con el que se anotaron */
+  function bloqueReconf() {
+    var r = leer('jf_responsable', null);
+    if (!r || !r.celular || !leer('jf_pre', []).length || (D.inscripcion && D.inscripcion.estado !== 'pronto')) return '';
+    var c = leer('jf_conf13', '');
+    if (c === 'SI') return '<div class="reconf"><b>✓ ¡Reconfirmaron para el 13!</b> <button type="button" class="reconf-link" data-mconf="cambiar">Cambiar</button></div>';
+    if (c === 'NO') return '<div class="reconf"><b>Avisaron que no pueden ir el 13.</b> <button type="button" class="reconf-link" data-mconf="cambiar">Cambiar</button></div>';
+    return '<div class="reconf"><span>La Jack Fest es el <b>domingo 13 de diciembre</b>. ¿Vienen?</span>' +
+      '<button type="button" class="reconf-si" data-mconf="SI">¡Reconfirmamos para el 13!</button>' +
+      '<button type="button" class="reconf-link" data-mconf="NO">Esta vez no podemos</button></div>';
+  }
+  function repintarMis() { pintarMis($('misInicio'), true); pintarMis($('misForm'), false); pintarMis($('misPre'), false); }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mconf]'); if (!b) return;
+    var v = b.getAttribute('data-mconf');
+    if (v === 'cambiar') { guardar('jf_conf13', ''); repintarMis(); return; }
+    var r = leer('jf_responsable', null); if (!r || !r.celular) return;
+    b.disabled = true; b.textContent = 'Guardando…';
+    run('setConfirmacionCel', r.celular, v).then(function (res) {
+      if (!res || !res.ok) throw new Error('x');
+      guardar('jf_conf13', v); repintarMis();
+      if (v === 'SI') refrescarPerros();
+    }).catch(function () { b.disabled = false; b.textContent = 'No se pudo guardar, probá de nuevo'; });
+  });
+  function _finMis() {
   }
 
   /* ---------------- Sponsors y premios ---------------- */
