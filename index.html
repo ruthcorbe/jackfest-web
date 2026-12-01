@@ -115,7 +115,16 @@
 
   /* Perros anotados */
   .perros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
-  .perro { display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; }
+  .perro { display: flex; flex-direction: column; align-items: center; gap: 9px; text-align: center; background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+  .pf { text-align: center; align-items: stretch; }
+  .pf-foto { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; align-self: center; box-shadow: 0 4px 14px rgba(43,26,16,.18); }
+  .pf h2 { font-size: 26px; margin: 0; }
+  .pf-fecha { margin: -6px 0 0; color: var(--suave); }
+  .pf-estado { align-self: center; background: var(--kraft-claro); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 14px; }
+  .pf-estado.si { background: var(--naranja); color: #fff; }
+  .pf-cel { display: flex; flex-direction: column; gap: 8px; text-align: left; font-size: 14px; }
+  .pf-cel input { min-height: 48px; border-radius: 14px; border: 2px solid var(--kraft); padding: 0 14px; font: inherit; font-size: 16px; background: #fff; }
+  .pf-err { color: var(--naranja-osc); font-weight: 700; margin: 0; }
   .perro img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 4px 12px rgba(43,26,16,.12); background: var(--kraft-claro); }
   .perro span { font-weight: 800; font-size: 14px; line-height: 1.2; overflow-wrap: anywhere; }
   .perro-ft { position: relative; }
@@ -410,6 +419,7 @@
     <h2>Ya se anotaron para venir</h2>
     <span class="contador-perros" id="contadorPerros"></span>
     <div class="perros" id="perros"></div>
+    <div class="spt-velo" id="pfVelo" role="dialog" aria-modal="true" aria-labelledby="pfNom"><div class="spt-ficha pf" id="pfFicha"></div></div>
     <button class="btn btn-claro" type="button" id="verMasPerros" hidden style="align-self:center">Ver todos</button>
     <button class="btn btn-principal btn-ancho" type="button" id="ctaPerros" data-ir="pre">¡Sumá a tu peludo a la Jack Fest!</button>
   </section>
@@ -709,6 +719,13 @@
   'use strict';
   var API = 'https://script.google.com/macros/s/AKfycbyfpDkoORz9lj8aJAyV-rmFfet4IAk2QEbwzZaVRWUeb_yp_FXwHaGR_H4gt-N7Qh4LRg/exec';
   var B = document.body.dataset;
+  // Portada rápida: sin código de QR, los datos salen de la copia que guarda Cloudflare (/datos)
+  function datosRapidos(clave) {
+    if (clave) return run('getDatosPublicos', clave);
+    return fetch('/datos').then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); })
+      .then(function (j) { if (!j.ok) throw new Error('x'); return j.r; })
+      .catch(function () { return run('getDatosPublicos', clave); });
+  }
   var CLAVE = B.clave || '';
   var D = null;            // datos públicos
   var offset = 0;          // reloj del servidor menos reloj del celular
@@ -942,7 +959,7 @@
 
   /* ---------------- Carga inicial ---------------- */
   recibirMudanza();
-  run('getDatosPublicos', CLAVE).then(function (d) {
+  datosRapidos(CLAVE).then(function (d) {
     D = d;
     if (mudanza()) return;
     var avT = D.evento.avisoTitulo, avX = D.evento.avisoTexto;
@@ -1048,13 +1065,74 @@
     $('contadorPerros').textContent = total ? (total === 1 ? '1 compañero anotado para la Jack Fest' : total + ' compañeros anotados para la Jack Fest') : 'Todavía no hay compañeros anotados. ¡Sé el primero!';
     var max = verTodosPerros ? p.length : 12;
     $('perros').innerHTML = p.slice(0, max).map(function (x) {
-      return '<div class="perro"><div class="perro-ft"><img loading="lazy" src="' + esc(x.foto) + '" alt="' + esc(x.perro) + '">' +
-        '' + '</div><span>' + esc(x.perro) + '</span></div>';
+      return '<button type="button" class="perro" data-pid="' + esc(x.id || '') + '" data-pn="' + esc(x.perro) + '" aria-label="' + esc(x.perro) + ': ver ficha"><div class="perro-ft"><img loading="lazy" src="' + esc(x.foto) + '" alt="">' +
+        '' + '</div><span>' + esc(x.perro) + '</span></button>';
     }).join('');
     $('perros').querySelectorAll('img').forEach(respaldo);
     $('verMasPerros').hidden = verTodosPerros || p.length <= 12;
   }
   $('verMasPerros').onclick = function () { verTodosPerros = true; pintarPerros(); };
+
+  /* ---------------- Ficha de cada compañero anotado ---------------- */
+  var perroAbierto = null, perroPrevio = null;
+  function esMio(x) {
+    var pre = leer('jf_pre', []);
+    return pre.some(function (m) { return m.id ? m.id === x.id : m.perro === x.perro; });
+  }
+  function fichaPerro() {
+    var x = perroAbierto; if (!x) return;
+    var resp = leer('jf_responsable', null);
+    var antes = D.inscripcion && D.inscripcion.estado === 'pronto';
+    var estado = x.reconf ? '<div class="pf-estado si">✓ ¡Reconfirmado para el 13!</div>'
+      : x.nueva ? '<div class="pf-estado si">✓ Anotado para el 13</div>'
+      : '<div class="pf-estado">Todavía no reconfirmó para el 13</div>';
+    var accion = '';
+    if (!x.conf && antes) {
+      accion = (esMio(x) && resp && resp.celular)
+        ? '<button type="button" class="conf-si" data-pf="mio">¡Reconfirmamos para el 13!</button>'
+        : '<div class="pf-cel"><label for="pfCel">¿Es tu compañero? Escribí el celular con el que lo anotaste y reconfirmá:</label>' +
+          '<input id="pfCel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="381 1234567" value="' + esc(resp && resp.celular || '') + '">' +
+          '<button type="button" class="conf-si" data-pf="cel">¡Reconfirmamos para el 13!</button></div>';
+    }
+    $('pfFicha').innerHTML = '<img class="pf-foto" src="' + esc(x.foto) + '" alt="Foto de ' + esc(x.perro) + '">' +
+      '<h2 id="pfNom">' + esc(x.perro) + '</h2>' + (x.fecha ? '<p class="pf-fecha">Se anotó el ' + esc(x.fecha) + '</p>' : '') +
+      estado + accion + '<p class="pf-err" id="pfErr" hidden></p><button type="button" class="spt-cerrar" data-pf="cerrar">Cerrar</button>';
+    respaldo($('pfFicha').querySelector('img'));
+  }
+  function cerrarPerro() { $('pfVelo').classList.remove('on'); perroAbierto = null; if (perroPrevio) perroPrevio.focus(); }
+  $('perros').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-pn]'); if (!b) return;
+    var id = b.getAttribute('data-pid'), n = b.getAttribute('data-pn');
+    perroAbierto = (D.perros || []).filter(function (x) { return id ? x.id === id : x.perro === n; })[0];
+    if (!perroAbierto) return;
+    perroPrevio = b; fichaPerro(); $('pfVelo').classList.add('on');
+    var c = $('pfFicha').querySelector('[data-pf="cerrar"]'); if (c) c.focus();
+  });
+  $('pfVelo').addEventListener('click', function (e) {
+    if (e.target === $('pfVelo')) { cerrarPerro(); return; }
+    var b = e.target.closest('[data-pf]'); if (!b) return;
+    var q = b.getAttribute('data-pf');
+    if (q === 'cerrar') { cerrarPerro(); return; }
+    var x = perroAbierto, err = $('pfErr'); err.hidden = true;
+    var resp = leer('jf_responsable', null);
+    var llamada = q === 'mio' ? run('setConfirmacionCel', resp.celular, 'SI') : run('setConfirmacionPerro', x.id, ($('pfCel').value || '').trim(), 'SI');
+    b.disabled = true; b.textContent = 'Guardando…';
+    llamada.then(function (r) {
+      if (!r || !r.ok) throw new Error((r && r.error) || 'No pudimos guardar tu respuesta. Probá de nuevo.');
+      if (q === 'cel') {
+        guardar('jf_responsable', Object.assign(resp || {}, { nombre: (resp && resp.nombre) || r.responsable || '', celular: r.celular }));
+      }
+      guardar('jf_conf13', 'SI');
+      (D.perros || []).forEach(function (p) { if (p.id === x.id) { p.reconf = true; p.conf = true; } });
+      x.reconf = true; x.conf = true;
+      fichaPerro(); pintarPerros(); repintarMis();
+      setTimeout(refrescarPerros, 2500);
+    }).catch(function (e2) {
+      b.disabled = false; b.textContent = '¡Reconfirmamos para el 13!';
+      err.textContent = e2.message; err.hidden = false;
+    });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('pfVelo').classList.contains('on')) cerrarPerro(); });
   function refrescarPerros() {
     Promise.all([run('getGaleriaPerros'), run('getContadores')]).then(function (r) {
       D.perros = r[0]; D.contadores = r[1]; pintarPerros();
@@ -1461,7 +1539,7 @@
   }
 
   function exitoPre(r) {
-    var pre = leer('jf_pre', []); pre.push({ perro: r.perro, invitado: !!r.invitado }); guardar('jf_pre', pre);
+    var pre = leer('jf_pre', []); pre.push({ perro: r.perro, invitado: !!r.invitado, id: r.id || '' }); guardar('jf_pre', pre);
     recordarResponsable();
     $('preOkFoto').src = fotoData;
     $('preOkFoto').alt = r.perro;
