@@ -1049,7 +1049,7 @@
     var max = verTodosPerros ? p.length : 12;
     $('perros').innerHTML = p.slice(0, max).map(function (x) {
       return '<div class="perro"><div class="perro-ft"><img loading="lazy" src="' + esc(x.foto) + '" alt="' + esc(x.perro) + '">' +
-        (x.conf ? '<b class="cinta">¡Reconfirmado!</b>' : '') + '</div><span>' + esc(x.perro) + '</span></div>';
+        '' + '</div><span>' + esc(x.perro) + '</span></div>';
     }).join('');
     $('perros').querySelectorAll('img').forEach(respaldo);
     $('verMasPerros').hidden = verTodosPerros || p.length <= 12;
