@@ -104,6 +104,7 @@
   .intro { padding-top: 78px; text-align: center; align-items: center; }
   .frase { font-family: var(--titulo); font-weight: 700; font-size: 26px; line-height: 1.15; margin: 0; }
   .datos { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .nota-lluvia { margin: 0; font-size: 13px; color: var(--suave); text-align: center; }
   .dato { display: flex; align-items: center; gap: 12px; background: var(--papel); border-radius: 16px; padding: 12px 14px; text-align: left; }
   h2 { font-size: 24px; }
   .enlace-flecha { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 16px; color: var(--naranja-osc); background: none; border: none; padding: 10px 0; cursor: pointer; text-decoration: none; }
@@ -391,6 +392,7 @@
     <div class="datos">
       <div class="dato"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8460B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="fechaHora"></span></div>
       <div class="dato"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8460B" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span id="lugar"></span></div>
+      <p class="nota-lluvia">🌧️ Se suspende por lluvia</p>
     </div>
     <button class="btn btn-principal btn-ancho" type="button" id="ctaPrincipal">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="#2B1A10" aria-hidden="true"><ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2"/><circle cx="10" cy="6.5" r="2"/><circle cx="14" cy="6.5" r="2"/><circle cx="18" cy="10" r="2"/></svg>
@@ -754,7 +756,7 @@
      Lo que el celular recuerda (responsable, compañeros anotados, números) queda atado a cada
      dirección. Al pasar a la web definitiva, viaja en el enlace (#m=...) y se guarda allá. */
   // Aviso de respaldo, solo si el servidor todavía no manda los campos de aviso
-  var AVISO_FIJO = {"t": "¡Movimos nuestro encuentro!", "x": "Es finde largo y muchos de nuestros amiguitos y familias ya tenían otros planes.\n\n📅 NUEVA FECHA: DOMINGO 13 DE DICIEMBRE\n🕙 10:00 h\n📍 Parque 9 de Julio\n\nTodo lo demás sigue igual: las mismas ganas, la misma comunidad, muchos regalitos y la misma locura hermosa por nuestros Jack Russell! 🧡"};
+  var AVISO_FIJO = {"t": "¡NUEVA FECHA!", "x": "Domingo 13 de diciembre - 10:30 h"};
 
   function datosMudanza() {
     var o = { r: leer('jf_responsable', null), p: leer('jf_pre', []), m: leer('jf_mis', []) };
